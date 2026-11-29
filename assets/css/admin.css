@@ -226,7 +226,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
 .kv dd { margin: 0; font-weight: 500; word-break: break-word; }
 .msg-box { padding: 14px; border-radius: var(--r-md); background: var(--surface-2); font-size: 14px; white-space: pre-wrap; }
 .modal-wrap { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 16px; }
-.modal { width: min(560px, 100%); max-height: calc(100dvh - 32px); display: flex; flex-direction: column; border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow-lg); animation: pop .22s var(--ease-out); position: relative; z-index: 1; }
+.modal { width: min(560px, 100%); max-height: calc(100dvh - 32px); display: flex; flex-direction: column; border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow-lg); animation: pop .22s var(--ease-out); position: relative; z-index: 81; }
 .modal--sm { width: min(420px, 100%); }
 .modal__body { padding: 20px; overflow-y: auto; display: grid; gap: 16px; }
 @media (max-width: 600px) {

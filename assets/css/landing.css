@@ -339,8 +339,6 @@
 .footer__social a { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .08); color: var(--mint); transition: background .2s; }
 .footer__social a:hover { background: rgba(255, 255, 255, .16); }
 .footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(180, 242, 196, .14); font-size: 13.5px; }
-.footer__admin { color: var(--on-dark-2); opacity: .7; }
-.footer__admin:hover { color: var(--mint); opacity: 1; }
 
 /* ---------- Bar pesan mengambang (HP) ---------- */
 .sticky-bar { position: fixed; z-index: 90; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); display: flex; gap: 8px; padding: 8px; border-radius: var(--r-pill);

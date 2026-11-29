@@ -863,7 +863,11 @@
       if (n !== $('#pNew2', body).value) { P.toast('Password tidak sama', 'Ulangi password baru dengan benar.', 'error'); return false; }
       const res = await P.api('changePassword', { old: o, password: n });
       if (!res.success) { P.toast('Gagal', res.message, 'error'); return false; }
-      P.toast('Password diganti', ''); return true;
+      if (res.data && res.data.token) {                       // sesi lama dicabut server → pakai token baru
+        Object.assign(S, { token: res.data.token, exp: res.data.exp });
+        P.Session.set('auth', { token: S.token, user: S.user, exp: S.exp });
+      }
+      P.toast('Password diganti', 'Sesi di perangkat lain sudah dikeluarkan.'); return true;
     }, true);
   }
 
