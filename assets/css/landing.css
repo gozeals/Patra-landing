@@ -23,6 +23,8 @@
   .sec-head--split { flex-direction: row; justify-content: space-between; align-items: flex-end; gap: 48px; }
   .sec-head--split > p { max-width: 420px; }
 }
+.eyebrow { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-body); font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.sec-head > .eyebrow + h2 { margin-top: 0; }   /* label tidak menempel ke judul (FAQ) */
 .eyebrow--burgundy { color: var(--burgundy); }
 
 /* Muncul saat digulir */
@@ -192,12 +194,9 @@
 .ps-grid { display: grid; gap: 20px; }
 @media (min-width: 860px) { .ps-grid { grid-template-columns: 1fr 1fr; } }
 .ps-card { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 32px 28px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line); }
-.ps-card h3 { font-size: 22px; font-weight: 800; }
+.ps-card h3 { font-size: 22px; font-weight: 700; }
 .ps-card p { color: var(--text-2); }
-.ps-ic { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; margin-bottom: 4px; }
-.ps-card--problem .ps-ic { background: var(--burgundy-tint); color: var(--burgundy); }
 .ps-card--solution { background: linear-gradient(160deg, #FFFFFF 0%, #F0F8F2 100%); border-color: #CFE4D6; box-shadow: var(--shadow-md); }
-.ps-card--solution .ps-ic { background: var(--forest); color: var(--mint-logo); }
 .ps-list { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 8px; font-size: 15px; color: var(--text-2); }
 .ps-list li { display: flex; gap: 10px; align-items: flex-start; }
 .ps-list li::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; margin-top: 9px; background: var(--burgundy); opacity: .7; }
