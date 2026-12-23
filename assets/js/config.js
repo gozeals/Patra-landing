@@ -14,17 +14,17 @@ window.PATRA_CONFIG = {
 
   FALLBACK: {
     settings: {
-      LINK_LYNK: 'https://lynk.id/patra',
-      NO_WA_ADMIN: '6281234567890',
+      LINK_LYNK: 'https://lynk.id/patraofficial_id',
+      NO_WA_ADMIN: '62895329042794',
       PESAN_WA_DEFAULT: 'Halo PATRA, saya ingin bertanya tentang kartu NFC Google Review.',
-      EMAIL_KONTAK: 'halo@patra.id',
-      JAM_LAYANAN: 'Senin – Sabtu, 09.00 – 17.00 WIB',
+      EMAIL_KONTAK: 'patraofficial.id@gmail.com',
+      JAM_LAYANAN: 'Senin – Minggu, 06.00 – 23.00 WIB',
       HERO_JUDUL: 'Satu Tap, Ulasan Google Mengalir.',
       HERO_SUBJUDUL: 'Pelanggan cukup menempelkan ponsel ke kartu PATRA atau memindai QR-nya, halaman ulasan Google bisnis Anda langsung terbuka. Tanpa aplikasi, tanpa ribet.',
       SEO_TITLE: 'PATRA — Kartu NFC untuk Ulasan Google Bisnis Anda',
       SEO_DESC: 'Tingkatkan ulasan Google bisnis Anda dengan kartu NFC & QR PATRA. Satu tap, pelanggan langsung menulis ulasan.',
-      INSTAGRAM: 'https://instagram.com/patra.id',
-      TIKTOK: 'https://tiktok.com/@patra.id'
+      INSTAGRAM: 'https://www.instagram.com/patraofficial.id',
+      TIKTOK: 'https://www.tiktok.com/@patraofficial.id'
     },
     faq: [
       { q: 'Apakah pelanggan perlu memasang aplikasi?', a: 'Tidak perlu. Ponsel dengan NFC cukup ditempelkan ke kartu, halaman ulasan Google langsung terbuka di browser.' },
@@ -34,10 +34,6 @@ window.PATRA_CONFIG = {
       { q: 'Berapa lama proses pembuatan dan pengiriman?', a: 'Umumnya 2–4 hari kerja untuk produksi, ditambah waktu pengiriman sesuai lokasi Anda.' },
       { q: 'Bagaimana cara memesan?', a: 'Klik tombol "Pesan Sekarang". Anda akan diarahkan ke halaman Lynk.id PATRA untuk memilih produk dan membayar dengan aman.' }
     ],
-    testimoni: [
-      { nama: 'Dimas Pratama', bisnis: 'Kopi Senja Kemang', jenis: 'Kafe', isi: 'Dalam sebulan ulasan Google kami naik hampir tiga kali lipat. Pelanggan senang karena cukup tap, tidak perlu cari-cari nama kafe di Maps.', rating: 5, foto: '' },
-      { nama: 'dr. Nadia Soraya', bisnis: 'Glow Aesthetic Clinic', jenis: 'Klinik', isi: 'Kartunya elegan dan cocok di meja resepsionis. Pasien jadi lebih mudah memberi ulasan setelah perawatan.', rating: 5, foto: '' },
-      { nama: 'Wayan Ardika', bisnis: 'Ubud Serene Villas', jenis: 'Hotel', isi: 'Tamu kami dari berbagai negara langsung paham cara pakainya. Rating di Google ikut naik, sangat membantu reservasi.', rating: 5, foto: '' }
-    ]
+    testimoni: []
   }
 };
