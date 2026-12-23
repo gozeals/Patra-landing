@@ -1,374 +1,256 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>PATRA — Kartu NFC untuk Ulasan Google Bisnis Anda</title>
-  <meta name="description" content="Tingkatkan ulasan Google bisnis Anda dengan kartu NFC & QR PATRA. Satu tap, pelanggan langsung menulis ulasan. Tanpa aplikasi.">
-  <meta name="theme-color" content="#14532D">
-  <link rel="icon" href="assets/img/favicon.png?v=20261203" type="image/png">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="PATRA — Tap, Review, & Upgrade">
-  <meta property="og:description" content="Kartu NFC & QR yang membuat pelanggan menulis ulasan Google hanya dengan satu tap.">
-  <meta property="og:image" content="assets/img/kartu-patra.webp">
-  <meta name="twitter:card" content="summary_large_image">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://script.google.com">
-  <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;1,800&display=swap">
-  <link rel="stylesheet" href="assets/css/base.css">
-  <link rel="stylesheet" href="assets/css/landing.css?v=20261203t">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PATRA — Kartu NFC untuk Ulasan Google Bisnis Anda</title>
+<meta name="description" content="Tingkatkan ulasan Google bisnis Anda dengan kartu NFC &amp; QR PATRA. Satu tap, pelanggan langsung menulis ulasan. Tanpa aplikasi.">
+<meta name="theme-color" content="#F6F3EC">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PATRA — Kartu di kasir, ulasan di Google">
+<meta property="og:description" content="Kartu NFC dan QR yang Anda taruh di kasir atau meja. Pelanggan tap, halaman ulasan Google bisnis Anda langsung terbuka.">
+<meta property="og:image" content="https://patraofficial.vercel.app/assets/img/kartu-patra-foto.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://script.google.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/landing.css">
+<script>if (matchMedia('(prefers-reduced-motion: no-preference)').matches) document.documentElement.classList.add('gerak');</script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Langsung ke konten</a>
+<a class="lompat" href="#main">Langsung ke konten</a>
 
-  <!-- ===================== NAVBAR (pil mengambang) ===================== -->
-  <header class="nav" id="nav">
-    <div class="nav__inner">
-      <a href="#top" class="nav__brand" aria-label="PATRA — ke atas halaman"><img src="assets/img/logo-wordmark-forest.png" alt="" width="640" height="225"></a>
-      <nav class="nav__links" aria-label="Menu utama">
-        <a href="#top">Beranda</a>
-        <a href="#keunggulan">Keunggulan</a>
-        <a href="#cara-kerja">Cara Kerja</a>
-        <a href="#usaha">Untuk Bisnis</a>
-        <a href="#faq">FAQ</a>
-        <a href="#kontak">Kontak</a>
-      </nav>
-      <div class="nav__actions">
-        <a class="btn btn--primary nav__cta" data-order data-pos="navbar" href="https://lynk.id/patra" target="_blank" rel="noopener"><span>Pesan<span class="nav__cta-more"> Sekarang</span></span> <i data-ic="arrow-up-right"></i></a>
-        <button class="btn btn--icon btn--secondary nav__burger" id="menuBtn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mobileMenu"><i data-ic="menu"></i></button>
-      </div>
+<header class="nav" id="nav">
+  <a class="nav__logo" href="#top" aria-label="PATRA, kembali ke atas"><img src="assets/img/logo-wordmark-forest.png" alt="" width="640" height="225"></a>
+  <nav class="nav__tautan" aria-label="Menu utama"><a href="#cara-kerja">Cara Kerja</a><a href="#keunggulan">Isi Kartu</a><a href="#usaha">Untuk Bisnis</a><a href="#faq">FAQ</a><a href="#kontak">Kontak</a></nav>
+  <a class="btn btn--utama btn--kecil nav__pesan" data-order data-pos="navbar" href="https://lynk.id/patraofficial_id" target="_blank" rel="noopener">Pesan Sekarang<svg class="gel" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8.3a7.4 7.4 0 0 1 0 7.4"/><path d="M9.5 6.2a11.8 11.8 0 0 1 0 11.6"/><path d="M12.9 4.1a15.9 15.9 0 0 1 0 15.8"/><path d="M16.4 2a20.2 20.2 0 0 1 0 20"/></svg></a>
+  <button class="nav__buka" id="menuBuka" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <button class="nav__buka" id="menuTutup" type="button">Tutup</button>
+  <nav aria-label="Menu ponsel"><a href="#cara-kerja">Cara Kerja</a><a href="#keunggulan">Isi Kartu</a><a href="#usaha">Untuk Bisnis</a><a href="#faq">FAQ</a><a href="#kontak">Kontak</a></nav>
+  <a class="btn btn--utama" data-order data-pos="menu-hp" href="https://lynk.id/patraofficial_id" target="_blank" rel="noopener">Pesan Sekarang<svg class="gel" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8.3a7.4 7.4 0 0 1 0 7.4"/><path d="M9.5 6.2a11.8 11.8 0 0 1 0 11.6"/><path d="M12.9 4.1a15.9 15.9 0 0 1 0 15.8"/><path d="M16.4 2a20.2 20.2 0 0 1 0 20"/></svg></a>
+</div>
+
+<main id="main">
+<!-- CERITA: satu adegan di meja kasir. Digulir, kartu di-tap, ulasan ditulis, reputasi naik. Gerakannya diatur adegan.js -->
+<section class="cerita" id="top" aria-labelledby="top-title">
+  <span class="jangkar" id="cara-kerja"></span>
+  <div class="panggung" id="panggung">
+    <div class="relung" aria-hidden="true"></div>
+    <div class="dinding-ulasan" id="dindingUlasan" aria-hidden="true"><div class="catatan"><b>R</b><span><span class="bintang5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.5.9-4.7 4.5 1.1 6.500L12 17.400l-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.5.9-4.7 4.5 1.1 6.500L12 17.400l-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.5.9-4.7 4.5 1.1 6.500L12 17.400l-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.5.9-4.7 4.5 1.1 6.500L12 17.400l-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.5.9-4.7 4.5 1.1 6.500L12 17.400l-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9z"/></svg></span>Pelayanannya ramah dan cepat</span></div><div class="catatan"><b>D</b><span><span class="bintang5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.5.9-4.7 4.5 1.1 6.500L12 17.400l-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.5.9-4.7 4.5 1.1 6.500L12 17.400l-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.5.9-4.7 4.5 1.1 6.500L12 17.400l-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.5.9-4.7 4.5 1.1 6.500L12 17.400l-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.5.9-4.7 4.5 1.1 6.500L12 17.400l-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9z"/></svg></span>Kopinya enak, pasti balik lagi</span></div><div class="catatan"><b>A</b><span><span class="bintang5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.5.9-4.7 4.5 1.1 6.500L12 17.400l-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.5.9-4.7 4.5 1.1 6.500L12 17.400l-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.5.9-4.7 4.5 1.1 6.500L12 17.400l-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.5.9-4.7 4.5 1.1 6.500L12 17.400l-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.5.9-4.7 4.5 1.1 6.500L12 17.400l-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9z"/></svg></span>Rapi, tidak pakai antre</span></div><div class="catatan"><b>S</b><span><span class="bintang5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.5.9-4.7 4.5 1.1 6.500L12 17.400l-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.5.9-4.7 4.5 1.1 6.500L12 17.400l-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.5.9-4.7 4.5 1.1 6.500L12 17.400l-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.5.9-4.7 4.5 1.1 6.500L12 17.400l-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.5.9-4.7 4.5 1.1 6.500L12 17.400l-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9z"/></svg></span>Barangnya lengkap, kasirnya sabar</span></div></div>
+    <div class="meja" id="mejaHero" aria-hidden="true"><div class="meja__bilah"></div><p class="papan" id="papan"><span>Tap</span><span>Review</span><span>Upgrade</span></p></div>
+    <div class="produk alas" id="alasBelakang" aria-hidden="true"><span class="produk__bayang"></span><span class="dudukan"><i class="dudukan__pelat"></i><i class="dudukan__kaki"><b></b></i></span></div>
+    <div class="produk" id="produk" role="img" aria-label="Kartu PATRA berdiri di dudukan bening di meja kasir: kartu hijau persegi dengan logo patra, ikon NFC, dan kode QR">
+      <div class="kartu"><div class="kartu__badan">
+        <span class="kartu__balik"></span><span class="kartu__tepi"></span>
+        <span class="kartu__muka"><img src="assets/img/kartu-patra-foto.webp" width="1000" height="1000" alt="" draggable="false"><span class="kartu__kilau"></span></span>
+      </div></div>
     </div>
-  </header>
-
-  <div class="mmenu" id="mobileMenu" hidden>
-    <div class="mmenu__panel">
-      <div class="mmenu__head">
-        <span class="logo"></span>
-        <button class="btn btn--icon btn--secondary" id="menuClose" type="button" aria-label="Tutup menu"><i data-ic="x"></i></button>
+    <div class="produk alas" id="alasDepan" aria-hidden="true"><span class="dudukan"><i class="dudukan__kaki dudukan__kaki--depan"><b></b><b></b><b></b></i></span></div>
+    <div class="riak" id="riak" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="ponsel" id="ponsel" aria-hidden="true">
+      <div class="ponsel__layar">
+        <div class="kunci"><svg class="kunci__latar" viewBox="0 0 372 812" aria-hidden="true"><path d="M50 0C54 34 66 46 100 50C66 54 54 66 50 100C46 66 34 54 0 50C34 46 46 34 50 0Z" fill="#114a29" transform="translate(186 520) rotate(0) scale(13.2) translate(-50 -50)"/><path d="M50 0C54 34 66 46 100 50C66 54 54 66 50 100C46 66 34 54 0 50C34 46 46 34 50 0Z" fill="#14572f" transform="translate(186 520) rotate(9) scale(10.4) translate(-50 -50)"/><path d="M50 0C54 34 66 46 100 50C66 54 54 66 50 100C46 66 34 54 0 50C34 46 46 34 50 0Z" fill="#1b6b3d" transform="translate(186 520) rotate(18) scale(7.9) translate(-50 -50)"/><path d="M50 0C54 34 66 46 100 50C66 54 54 66 50 100C46 66 34 54 0 50C34 46 46 34 50 0Z" fill="#2b8751" transform="translate(186 520) rotate(27) scale(5.7) translate(-50 -50)"/><path d="M50 0C54 34 66 46 100 50C66 54 54 66 50 100C46 66 34 54 0 50C34 46 46 34 50 0Z" fill="#57b37c" transform="translate(186 520) rotate(36) scale(3.9) translate(-50 -50)"/><path d="M50 0C54 34 66 46 100 50C66 54 54 66 50 100C46 66 34 54 0 50C34 46 46 34 50 0Z" fill="#93deac" transform="translate(186 520) rotate(45) scale(2.4) translate(-50 -50)"/><path d="M50 0C54 34 66 46 100 50C66 54 54 66 50 100C46 66 34 54 0 50C34 46 46 34 50 0Z" fill="#d3f9dd" transform="translate(186 520) rotate(54) scale(1.24) translate(-50 -50)"/></svg><svg class="status" viewBox="0 0 78 18" aria-hidden="true"><path d="M1 12.500h3v4H1zM6 9.500h3v7H6zM11 6h3v10.500h-3zM16 2h3v14.500h-3z"/><path d="M34 3.200c3.200 0 6.200 1.300 8.400 3.500l1.500-1.600A14 14 0 0 0 34 1a14 14 0 0 0-9.900 4.100l1.500 1.600A12 12 0 0 1 34 3.200zm0 4.700c1.900 0 3.700.8 5 2.100l1.600-1.600a9.300 9.300 0 0 0-13.200 0L29 10c1.300-1.300 3.100-2.100 5-2.100zm0 4.600c-1.200 0-2.300.5-3 1.300l3 3.100 3-3.100c-.7-.8-1.800-1.300-3-1.300z"/><rect x="50.800" y="2.800" width="22.400" height="12.400" rx="3.600" fill="none" stroke="currentColor" stroke-width="1.500" opacity=".5"/><rect x="53" y="5" width="15" height="8" rx="1.800"/><path d="M74.800 6.600c1.200.4 1.900 1.300 1.900 2.400s-.7 2-1.900 2.400z" opacity=".5"/></svg><span id="tanggalKunci">Selasa, 22 Desember</span><b data-jam>09.41</b>
+          <div class="pemberitahuan" id="pemberitahuan"><i><img src="assets/img/star.svg" alt=""></i><span><b>PATRA · NFC</b>Buka ulasan Google<br>Nama Bisnis Anda</span></div>
+          <p class="kunci__bawah"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8v3l-2 3.500V20a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1V9.500L8 6zM8 6h8M12 12v2.500"/></svg></i><span><svg class="gel" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8.3a7.4 7.4 0 0 1 0 7.4"/><path d="M9.5 6.2a11.8 11.8 0 0 1 0 11.6"/><path d="M12.9 4.1a15.9 15.9 0 0 1 0 15.8"/><path d="M16.4 2a20.2 20.2 0 0 1 0 20"/></svg>Tempel ke kartu</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3.500L9 5.500h6L16.500 8H20a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.400"/></svg></i></p>
+        </div>
+        <div class="tulis" id="tulis">
+          <p class="tulis__jam"><span data-jam>09.41</span><svg class="status" viewBox="0 0 78 18" aria-hidden="true"><path d="M1 12.500h3v4H1zM6 9.500h3v7H6zM11 6h3v10.500h-3zM16 2h3v14.500h-3z"/><path d="M34 3.200c3.200 0 6.200 1.300 8.400 3.500l1.500-1.600A14 14 0 0 0 34 1a14 14 0 0 0-9.900 4.100l1.500 1.600A12 12 0 0 1 34 3.200zm0 4.700c1.900 0 3.700.8 5 2.100l1.600-1.600a9.300 9.300 0 0 0-13.200 0L29 10c1.300-1.300 3.100-2.100 5-2.100zm0 4.600c-1.200 0-2.300.5-3 1.300l3 3.100 3-3.100c-.7-.8-1.800-1.300-3-1.300z"/><rect x="50.800" y="2.800" width="22.400" height="12.400" rx="3.600" fill="none" stroke="currentColor" stroke-width="1.500" opacity=".5"/><rect x="53" y="5" width="15" height="8" rx="1.800"/><path d="M74.800 6.600c1.200.4 1.900 1.300 1.900 2.400s-.7 2-1.900 2.400z" opacity=".5"/></svg></p>
+          <p class="tulis__bisnis"><b>Nama Bisnis Anda</b>Ulasan Google</p>
+          <p class="tulis__orang"><i>P</i><span><b>Pelanggan</b>Memposting secara publik</span></p>
+          <p class="bintang5 tulis__bintang" id="bintang"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.5.9-4.7 4.5 1.1 6.500L12 17.400l-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.5.9-4.7 4.5 1.1 6.500L12 17.400l-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.5.9-4.7 4.5 1.1 6.500L12 17.400l-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.5.9-4.7 4.5 1.1 6.500L12 17.400l-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.5.9-4.7 4.5 1.1 6.500L12 17.400l-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9z"/></svg></p>
+          <p class="tulis__kotak" id="ketikan">Bagikan pengalaman Anda</p>
+          <p class="tulis__terkirim" id="terkirim">Ulasan terkirim</p>
+          <p class="tulis__tombol" id="posting">Posting</p>
+        </div>
       </div>
-      <nav class="mmenu__links" aria-label="Menu ponsel">
-        <a href="#top">Beranda <i data-ic="chevron-right"></i></a>
-        <a href="#keunggulan">Keunggulan <i data-ic="chevron-right"></i></a>
-        <a href="#cara-kerja">Cara Kerja <i data-ic="chevron-right"></i></a>
-        <a href="#usaha">Untuk Bisnis <i data-ic="chevron-right"></i></a>
-        <a href="#faq">FAQ <i data-ic="chevron-right"></i></a>
-        <a href="#kontak">Kontak <i data-ic="chevron-right"></i></a>
-      </nav>
-      <div class="mmenu__foot">
-        <a class="btn btn--primary btn--lg btn--block" data-order data-pos="menu-hp" href="https://lynk.id/patra" target="_blank" rel="noopener">Pesan Sekarang <i data-ic="arrow-right"></i></a>
-        <a class="btn btn--secondary btn--lg btn--block" data-wa data-pos="menu-hp" href="#" target="_blank" rel="noopener"><i data-ic="whatsapp"></i> Tanya via WhatsApp</a>
+      <div class="hujan" id="hujan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.5.9-4.7 4.5 1.1 6.500L12 17.400l-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.5.9-4.7 4.5 1.1 6.500L12 17.400l-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.5.9-4.7 4.5 1.1 6.500L12 17.400l-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.5.9-4.7 4.5 1.1 6.500L12 17.400l-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.5.9-4.7 4.5 1.1 6.500L12 17.400l-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9z"/></svg></div>
+    </div>
+
+    <div class="buka" id="buka">
+      <p class="buka__jenis"><svg class="gel" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8.3a7.4 7.4 0 0 1 0 7.4"/><path d="M9.5 6.2a11.8 11.8 0 0 1 0 11.6"/><path d="M12.9 4.1a15.9 15.9 0 0 1 0 15.8"/><path d="M16.4 2a20.2 20.2 0 0 1 0 20"/></svg>Kartu NFC dan QR untuk bisnis</p>
+      <h1 id="top-title">Kartu di kasir, ulasan di Google</h1>
+      <p class="buka__isi" id="heroSub">PATRA adalah kartu NFC dan QR yang Anda taruh di kasir atau meja. Pelanggan tap atau scan, halaman ulasan Google bisnis Anda langsung terbuka. Tanpa aplikasi, tanpa baterai.</p>
+      <div class="buka__aksi" id="aksiHero"><a class="btn btn--utama" data-order data-pos="hero" href="https://lynk.id/patraofficial_id" target="_blank" rel="noopener">Pesan Sekarang<svg class="gel" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8.3a7.4 7.4 0 0 1 0 7.4"/><path d="M9.5 6.2a11.8 11.8 0 0 1 0 11.6"/><path d="M12.9 4.1a15.9 15.9 0 0 1 0 15.8"/><path d="M16.4 2a20.2 20.2 0 0 1 0 20"/></svg></a><a class="btn btn--garis" data-wa data-pos="hero" href="https://wa.me/62895329042794" target="_blank" rel="noopener">Tanya via WhatsApp</a></div>
+    </div>
+    <ol class="langkah" id="langkah">
+      <li><h2>Tap</h2><p>Pelanggan menempelkan ponsel ke kartu. Ponselnya tidak punya NFC? Scan QR di pojok kartu.</p></li>
+      <li><h2>Review</h2><p>Halaman ulasan Google bisnis Anda terbuka sendiri. Tinggal beri bintang dan tulis.</p></li>
+      <li><h2>Upgrade</h2><p>Ulasan bertambah, reputasi naik, bisnis Anda lebih mudah ditemukan di Google.</p></li>
+    </ol>
+    <p class="keterangan" id="keterangan">Contoh tampilan ulasan</p>
+  </div>
+</section>
+
+<!-- STRUK: lima langkah dibanding dua -->
+<section class="struk-bagian" id="masalah" aria-labelledby="masalah-title">
+  <div class="struk-teks">
+    <h2 id="masalah-title">Lima langkah jadi dua</h2>
+    <p>Pelanggan yang puas sering tidak jadi menulis ulasan karena jalannya terlalu panjang. Kartu PATRA memotong bagian yang bikin mereka menyerah.</p>
+  </div>
+  <div class="dok-struk" id="dokStruk" aria-hidden="true"></div>
+  <div class="mesin" id="mesin">
+    <div class="mesin__celah"></div>
+    <div class="kertas-ruang">
+      <div class="kertas kertas--lama" id="kertasLama">
+        <h3>Cara biasa</h3>
+        <ol><li><span>Buka Google Maps</span></li><li><span>Ketik nama bisnis</span></li><li><span>Pilih cabang yang benar</span></li><li><span>Cari tombol ulasan</span></li><li><span>Tulis ulasan</span></li></ol>
+        <p class="kertas__total"><span>Total</span><b>5 langkah</b></p>
+        <p class="kertas__kaki">Sering keburu lupa di tengah jalan</p>
+        <svg class="kertas__kusut" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18 26 31 44 6 63 34 100 12M0 58 22 44 41 63 66 47 100 66M12 100 30 72 52 92 74 70 100 90M26 31 22 44 30 72M63 34 66 47 74 70M41 63 52 92"/></svg>
+      </div>
+      <div class="kertas kertas--patra" id="kertasPatra">
+        <h3>Dengan kartu PATRA</h3>
+        <ol><li><span>Tap atau scan kartu</span></li><li><span>Tulis ulasan</span></li></ol>
+        <p class="kertas__total"><span>Total</span><b>2 langkah</b></p>
+        <p class="kertas__kaki">Selesai sebelum pelanggan pulang</p>
       </div>
     </div>
   </div>
+  <button class="bola-kertas" id="bolaKertas" type="button" aria-label="Tendang struk yang sudah diremas" hidden><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#f3efe4" d="M48 3 74 9 95 30 97 58 82 86 54 97 24 91 5 68 4 38 21 13z"/><path fill="#fff" d="M48 3 74 9 60 34 36 28 21 13zM60 34 95 30 78 54z"/><path fill="#ddd7c8" d="M36 28 60 34 78 54 56 66 30 54zM5 68 30 54 24 91zM82 86 78 54 97 58z"/><path fill="#ccc5b4" d="M56 66 82 86 54 97 38 80zM4 38 36 28 30 54 5 68z"/><path fill="#e9e4d7" d="M30 54 56 66 38 80 24 91z"/><path d="M41 40l12 3M40 45l9 2M62 72l9 5" stroke="#8b918b" stroke-width="1.6"/></svg></button>
+</section>
 
-  <main id="main">
-    <!-- ===================== VIDEO LOGO (visual utama awal halaman) =====================
-         Bukan splash: tidak mengunci scroll, tidak menyembunyikan header, tidak ada teks di atasnya.
-         Diputar sekali tiap halaman dibuka lalu berhenti di frame akhir (logo utuh). -->
-    <section class="brand-stage" id="top" aria-label="Animasi logo PATRA: Tap, Review, &amp; Upgrade">
-      <video id="brandVideo" class="brand-stage__video" muted playsinline preload="auto" poster="assets/img/intro-poster.jpg" aria-hidden="true"></video>
-      <script>
-        /* Pilih video sesuai orientasi & mulai unduh sedini mungkin (sebelum CSS/JS lain selesai) */
-        (function (v) {
-          var tall = matchMedia('(orientation: portrait)').matches;
-          var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-          v.src = 'assets/video/patra-logo-reveal-' + (tall ? 'portrait' : 'desktop') + '.mp4';
-          if (!still) v.autoplay = true;
-        })(document.getElementById('brandVideo'));
-      </script>
-      <img class="brand-stage__still" id="brandStill" alt="" aria-hidden="true">
-      <span class="logo logo--lockup brand-stage__fallback" aria-hidden="true"></span>
-    </section>
-
-    <!-- ===================== HERO ===================== -->
-    <section class="hero">
-      <div class="hero__blob" aria-hidden="true"></div>
-      <div class="container hero__grid">
-        <div class="hero__copy">
-          <h1 class="hero__title reveal" id="heroTitle">Satu Tap, Ulasan Google <em>Mengalir.</em></h1>
-          <p class="hero__sub reveal" id="heroSub">Pelanggan cukup menempelkan ponsel ke kartu PATRA atau memindai QR-nya, halaman ulasan Google bisnis Anda langsung terbuka. Tanpa aplikasi, tanpa ribet.</p>
-          <div class="hero__ctas reveal">
-            <a class="btn btn--primary btn--lg" data-order data-pos="hero" href="https://lynk.id/patra" target="_blank" rel="noopener">Pesan Sekarang <i data-ic="arrow-right"></i></a>
-            <a class="btn btn--outline btn--lg" data-wa data-pos="hero" href="#" target="_blank" rel="noopener"><i data-ic="whatsapp"></i> Tanya via WhatsApp</a>
-          </div>
-        </div>
-
-        <div class="hero__visual reveal">
-          <div class="pcard-stage" id="cardStage">
-            <div class="pcard" id="heroCard">
-              <img class="pcard__img" src="assets/img/kartu-patra-foto.webp" alt="Kartu PATRA: logo patra, TAP · REVIEW · UPGRADE, ikon NFC, dan kode QR" width="2000" height="2000" decoding="async">
-              <span class="pcard__sheen" aria-hidden="true"></span>
-            </div>
-            <div class="hero__shadow" aria-hidden="true"></div>
-          </div>
-        </div>
-      </div>
-      <svg class="wave wave--bottom" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60C240 10 420 0 720 40s540 50 720 0v50H0z"/></svg>
-    </section>
-
-    <!-- ===================== MASALAH & SOLUSI ===================== -->
-    <section class="section section--alt" id="masalah">
-      <div class="container">
-        <header class="sec-head reveal">
-          <h2>Mengapa Bisnis Bagus Kurang Ulasan?</h2>
-          <p>Banyak pelanggan puas, tapi hanya sedikit yang meluangkan waktu menulis ulasan. Bukan karena tidak mau, melainkan karena prosesnya terlalu panjang.</p>
-        </header>
-        <div class="ps-grid">
-          <article class="ps-card ps-card--problem reveal">
-            <span class="eyebrow eyebrow--burgundy"><i data-ic="x" class="ic-sm"></i>Masalah</span>
-            <h3>Pelanggan Puas, tapi Jarang Mengulas</h3>
-            <p>Pelanggan harus membuka Google Maps, mencari nama bisnis, lalu mencari tombol ulasan. Langkahnya terlalu panjang, jadi ulasan lebih sering datang dari pelanggan yang kecewa.</p>
-            <ul class="ps-list"><li>Mencari bisnis di Maps secara manual</li><li>Salah cabang atau nama bisnis mirip</li><li>Lupa setelah keluar dari toko</li></ul>
-          </article>
-          <article class="ps-card ps-card--solution reveal">
-            <span class="eyebrow"><i data-ic="check" class="ic-sm"></i>Solusi PATRA</span>
-            <h3>Selesai dalam Hitungan Detik</h3>
-            <p>Letakkan kartu PATRA di kasir atau meja. Pelanggan cukup tap atau scan, lalu halaman ulasan Google bisnis Anda langsung terbuka saat kesan mereka masih segar.</p>
-            <ul class="ps-list"><li>Satu tap langsung ke halaman ulasan</li><li>Selalu menuju bisnis yang tepat</li><li>Momen terbaik: saat pelanggan masih di tempat</li></ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== KEUNGGULAN ===================== -->
-    <section class="section" id="keunggulan">
-      <div class="container">
-        <header class="sec-head sec-head--split reveal">
-          <div>
-            <h2>Keunggulan Kartu PATRA</h2>
-          </div>
-          <p>Bawa bisnis Anda selangkah lebih dekat dengan era digital. Dengan PATRA, pelanggan dapat mengakses berbagai informasi dan layanan bisnis dengan cara yang lebih mudah dan praktis.</p>
-        </header>
-        <div class="feat-grid">
-          <article class="feat reveal"><span class="feat__ic"><i data-ic="smartphone"></i></span><h3>Tanpa Aplikasi</h3><p>Bekerja langsung di browser ponsel. Pelanggan tidak perlu memasang apa pun.</p></article>
-          <article class="feat reveal"><span class="feat__ic"><i data-ic="nfc"></i></span><h3>Tap NFC atau Scan QR</h3><p>Ponsel tanpa NFC tetap bisa memakai kode QR yang tercetak di setiap kartu.</p></article>
-          <article class="feat reveal"><span class="feat__ic"><i data-ic="gem"></i></span><h3>Desain Elegan &amp; Awet</h3><p>Tampilan premium yang menyatu dengan interior bisnis, tanpa baterai dan tanpa perawatan.</p></article>
-          <article class="feat reveal"><span class="feat__ic"><i data-ic="store"></i></span><h3>Cocok Semua Usaha</h3><p>Dari kafe kecil hingga hotel dan klinik — satu kartu untuk setiap titik layanan.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== CARA KERJA ===================== -->
-    <section class="section section--tight" id="cara-kerja">
-      <div class="container">
-        <div class="band reveal">
-          <div class="band__glow" aria-hidden="true"></div>
-          <header class="band__head">
-            <h2>Cara Kerja Kartu PATRA</h2>
-            <p>Mekanisme sederhana yang mengubah pelanggan puas menjadi ulasan nyata.</p>
-          </header>
-          <ol class="steps" role="list">
-            <li class="step">
-              <span class="step__num">1</span>
-              <span class="step__ic"><i data-ic="tap"></i></span>
-              <h3>TAP</h3>
-              <p>Pelanggan menempelkan ponsel ke kartu PATRA — atau memindai kode QR-nya.</p>
-            </li>
-            <li class="step">
-              <span class="step__num">2</span>
-              <span class="step__ic"><i data-ic="star"></i></span>
-              <h3>REVIEW</h3>
-              <p>Halaman ulasan Google bisnis Anda terbuka otomatis. Tinggal beri bintang dan tulis.</p>
-            </li>
-            <li class="step">
-              <span class="step__num">3</span>
-              <span class="step__ic"><i data-ic="trending-up"></i></span>
-              <h3>UPGRADE</h3>
-              <p>Ulasan bertambah, reputasi naik, bisnis Anda lebih mudah ditemukan di Google.</p>
-            </li>
-          </ol>
-          <div class="band__cta">
-            <a class="btn btn--mint btn--lg" data-order data-pos="cara-kerja" href="https://lynk.id/patra" target="_blank" rel="noopener">Pesan Sekarang <i data-ic="arrow-right"></i></a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== JENIS USAHA ===================== -->
-    <section class="section" id="usaha">
-      <div class="container">
-        <header class="sec-head sec-head--center reveal">
-          <h2>Dirancang untuk Segala Jenis Usaha</h2>
-          <p>Dimana pun pelanggan Anda dilayani, di situ kartu PATRA bekerja.</p>
-        </header>
-        <ul class="biz-grid" role="list">
-          <li class="biz reveal"><span class="biz__ic"><i data-ic="utensils"></i></span><b>Restoran</b><span>Di meja makan</span></li>
-          <li class="biz reveal"><span class="biz__ic"><i data-ic="coffee"></i></span><b>Kafe</b><span>Di meja kasir</span></li>
-          <li class="biz reveal"><span class="biz__ic"><i data-ic="bed"></i></span><b>Hotel</b><span>Di resepsionis</span></li>
-          <li class="biz reveal"><span class="biz__ic"><i data-ic="store"></i></span><b>Toko &amp; Retail</b><span>Di samping kasir</span></li>
-          <li class="biz reveal"><span class="biz__ic"><i data-ic="scissors"></i></span><b>Salon &amp; Barber</b><span>Di cermin layanan</span></li>
-          <li class="biz reveal"><span class="biz__ic"><i data-ic="stethoscope"></i></span><b>Klinik</b><span>Di ruang tunggu</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ===================== CTA PEMESANAN ===================== -->
-    <section class="section section--tight" id="pesan">
-      <div class="container">
-        <div class="cta reveal">
-          <div class="cta__card" aria-hidden="true">
-            <span class="logo"></span>
-            <span class="cta__nfc"><i data-ic="nfc"></i></span>
-            <img src="assets/img/star.svg" alt="" class="cta__star">
-            <span class="cta__qr"><img src="assets/img/qr.svg" alt=""></span>
-          </div>
-          <div class="cta__copy">
-            <h2>Siap Panen Ulasan?</h2>
-            <p>Pilih kartu PATRA untuk bisnis Anda. Detail produk, harga, dan pembayaran tersedia di halaman pemesanan kami.</p>
-          </div>
-          <div class="cta__act">
-            <a class="btn btn--primary btn--lg" data-order data-pos="cta" href="https://lynk.id/patra" target="_blank" rel="noopener">Pesan Sekarang <i data-ic="arrow-right"></i></a>
-            <span class="cta__note"><i data-ic="lock" class="ic-sm"></i> Checkout aman via Lynk.id</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== TESTIMONI ===================== -->
-    <section class="section" id="testimoni">
-      <div class="container">
-        <header class="sec-head sec-head--split reveal">
-          <div>
-            <h2>Apa Kata Pemilik Usaha</h2>
-          </div>
-          <div class="slider-nav">
-            <button class="btn btn--icon btn--secondary" type="button" id="testiPrev" aria-label="Testimoni sebelumnya"><i data-ic="chevron-left"></i></button>
-            <button class="btn btn--icon btn--secondary" type="button" id="testiNext" aria-label="Testimoni berikutnya"><i data-ic="chevron-right"></i></button>
-          </div>
-        </header>
-        <div class="testi-track" id="testiTrack" tabindex="0" aria-label="Daftar testimoni, geser untuk melihat lainnya"></div>
-        <div class="testi-dots" id="testiDots" aria-hidden="true"></div>
-      </div>
-    </section>
-
-    <!-- ===================== FAQ ===================== -->
-    <section class="section section--alt" id="faq">
-      <div class="container container--narrow">
-        <header class="sec-head sec-head--center reveal">
-          <span class="eyebrow">Tanya jawab</span>
-          <h2>Pertanyaan yang Sering Diajukan</h2>
-        </header>
-        <div class="faq" id="faqList"></div>
-      </div>
-    </section>
-
-    <!-- ===================== KONTAK ===================== -->
-    <section class="section" id="kontak">
-      <div class="container">
-        <div class="contact reveal">
-          <div class="contact__info">
-            <span class="eyebrow">Konsultasi gratis</span>
-            <h2>Mulai Kembangkan Bisnis Anda</h2>
-            <p>Punya pertanyaan sebelum memesan? Kirim pesan dan tim kami akan menghubungi Anda melalui WhatsApp.</p>
-            <ul class="contact__list" role="list">
-              <li><span class="ci"><i data-ic="whatsapp"></i></span><span><small>WhatsApp</small><a data-wa data-pos="kontak" href="#" target="_blank" rel="noopener" id="contactWa">0812-3456-7890</a></span></li>
-              <li><span class="ci"><i data-ic="mail"></i></span><span><small>Email</small><a href="mailto:halo@patra.id" id="contactEmail">halo@patra.id</a></span></li>
-              <li><span class="ci"><i data-ic="clock"></i></span><span><small>Jam layanan</small><b id="contactHours">Senin – Sabtu, 09.00 – 17.00 WIB</b></span></li>
-            </ul>
-          </div>
-
-          <div class="contact__form-wrap">
-            <form class="contact__form" id="leadForm" novalidate>
-              <h3>Kirim Pesan</h3>
-              <div class="form-grid">
-                <div class="field" data-f="nama">
-                  <label for="fNama">Nama lengkap <span class="req">*</span></label>
-                  <input class="input" id="fNama" name="nama" autocomplete="name" maxlength="80" required placeholder="Contoh: Budi Santoso">
-                </div>
-                <div class="field" data-f="bisnis">
-                  <label for="fBisnis">Nama bisnis <span class="req">*</span></label>
-                  <input class="input" id="fBisnis" name="bisnis" autocomplete="organization" maxlength="80" required placeholder="Contoh: Kopi Nusantara">
-                </div>
-                <div class="field" data-f="jenis">
-                  <label for="fJenis">Jenis usaha <span class="req">*</span></label>
-                  <select class="select" id="fJenis" name="jenis" required>
-                    <option value="">Pilih jenis usaha</option>
-                    <option>Restoran</option><option>Kafe</option><option>Hotel</option><option>Toko / Retail</option>
-                    <option>Salon &amp; Barbershop</option><option>Klinik</option><option>Bengkel</option><option>Lainnya</option>
-                  </select>
-                </div>
-                <div class="field" data-f="wa">
-                  <label for="fWa">Nomor WhatsApp <span class="req">*</span></label>
-                  <input class="input" id="fWa" name="wa" type="tel" inputmode="tel" autocomplete="tel" maxlength="18" required placeholder="0812xxxxxxxx">
-                </div>
-                <div class="field field--full" data-f="email">
-                  <label for="fEmail">Email <span class="field-hint">(opsional)</span></label>
-                  <input class="input" id="fEmail" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="nama@bisnis.id">
-                </div>
-                <div class="field field--full" data-f="pesan">
-                  <label for="fPesan">Pesan <span class="field-hint">(opsional)</span></label>
-                  <textarea class="textarea" id="fPesan" name="pesan" maxlength="500" placeholder="Ceritakan kebutuhan Anda, misalnya jumlah cabang atau titik layanan."></textarea>
-                  <span class="field-hint counter" id="pesanCount">0/500</span>
-                </div>
-                <!-- honeypot: dibiarkan kosong oleh manusia -->
-                <div class="hp" aria-hidden="true"><label for="fWeb">Website</label><input id="fWeb" name="website" tabindex="-1" autocomplete="off"></div>
-              </div>
-              <div class="form-foot">
-                <span class="field-hint"><i data-ic="lock" class="ic-sm"></i> Data Anda hanya dipakai untuk menghubungi Anda.</span>
-                <button class="btn btn--primary btn--lg" type="submit" id="leadSubmit">Kirim Pesan <i data-ic="arrow-right"></i></button>
-              </div>
-            </form>
-
-            <div class="contact__done" id="leadDone" hidden tabindex="-1">
-              <span class="done-ic"><i data-ic="check"></i></span>
-              <h3>Terima kasih!</h3>
-              <p>Pesan Anda sudah kami terima. Tim PATRA akan segera menghubungi Anda melalui WhatsApp.</p>
-              <div class="done-act">
-                <a class="btn btn--primary" data-order data-pos="form-sukses" href="https://lynk.id/patra" target="_blank" rel="noopener">Pesan Sekarang <i data-ic="arrow-right"></i></a>
-                <a class="btn btn--outline" data-wa data-pos="form-sukses" href="#" target="_blank" rel="noopener"><i data-ic="whatsapp"></i> Chat WhatsApp</a>
-              </div>
-              <button class="link-btn" type="button" id="leadAgain">Kirim pesan lain</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ===================== FOOTER ===================== -->
-  <footer class="footer">
-    <div class="container footer__grid">
-      <div class="footer__brand">
-        <span class="logo logo--lockup"></span>
-        <p>Kartu NFC &amp; QR untuk membantu bisnis Indonesia mengumpulkan ulasan Google dengan cara yang praktis dan modern.</p>
-      </div>
-      <nav class="footer__col" aria-label="Tautan footer">
-        <b>Jelajahi</b>
-        <a href="#cara-kerja">Cara Kerja</a><a href="#keunggulan">Keunggulan</a><a href="#testimoni">Testimoni</a><a href="#faq">FAQ</a>
-      </nav>
-      <div class="footer__col">
-        <b>Hubungi</b>
-        <a data-wa data-pos="footer" href="#" target="_blank" rel="noopener">WhatsApp</a>
-        <a href="mailto:halo@patra.id" id="footerEmail">Email</a>
-        <a data-order data-pos="footer" href="https://lynk.id/patra" target="_blank" rel="noopener">Pesan via Lynk.id</a>
-      </div>
-      <div class="footer__col">
-        <b>Ikuti kami</b>
-        <div class="footer__social">
-          <a id="socIg" href="https://instagram.com/patra.id" target="_blank" rel="noopener" aria-label="Instagram PATRA"><i data-ic="instagram"></i></a>
-          <a id="socTt" href="https://tiktok.com/@patra.id" target="_blank" rel="noopener" aria-label="TikTok PATRA"><i data-ic="tiktok"></i></a>
-          <a data-wa data-pos="footer" href="#" target="_blank" rel="noopener" aria-label="WhatsApp PATRA"><i data-ic="whatsapp"></i></a>
-        </div>
-      </div>
+<!-- ISI KARTU: kartu terurai per lapisan -->
+<section class="urai" id="keunggulan" aria-labelledby="keunggulan-title">
+  <div class="urai__panggung">
+    <div class="urai__teks">
+      <h2 id="keunggulan-title">Apa saja yang ada di kartunya</h2>
+      <ol class="urai__daftar" id="uraiDaftar">
+        <li><h3>Titik tap NFC</h3><p>Ponsel ditempel di sini, halaman ulasan langsung terbuka di browser. Pelanggan tidak perlu memasang aplikasi.</p></li>
+        <li><h3>Kode QR</h3><p>Cadangan untuk ponsel tanpa NFC. Cukup dipindai dengan kamera.</p></li>
+        <li><h3>Chip tanpa baterai</h3><p>Dayanya datang dari ponsel saat ditempelkan. Tidak perlu diisi ulang, tidak perlu dirawat.</p></li>
+        <li><h3>Tautan ke bisnis Anda</h3><p>Selalu menuju bisnis yang tepat. Alamat ulasan berubah? Tim kami perbarui, kartunya tetap sama.</p></li>
+      </ol>
     </div>
-    <div class="container footer__bottom">
-      <span>© <span id="year">2026</span> PATRA. Tap, Review, &amp; Upgrade.</span>
+    <div class="urai__ruang" aria-hidden="true">
+      <div class="urai__benda" id="uraiBenda">
+        <div class="lapis lapis--dasar"><span class="pin" data-pin="3">4</span></div>
+        <div class="lapis lapis--chip"><svg class="chip" viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke-width="5"><rect x="34" y="34" width="332" height="332" rx="40"/><rect x="47" y="47" width="306" height="306" rx="35"/><rect x="60" y="60" width="280" height="280" rx="30"/><rect x="73" y="73" width="254" height="254" rx="25"/><rect x="86" y="86" width="228" height="228" rx="20"/><path d="M86 262h26M172 262h50"/></g><rect class="chip__inti" x="112" y="232" width="60" height="60" rx="10"/><path class="chip__garis" d="M127 247h30M127 262h30M127 277h30"/><rect class="chip__arus" x="60" y="60" width="280" height="280" rx="30" pathLength="100"/></svg><span class="pin" data-pin="2">3</span></div>
+        <div class="lapis lapis--muka"><img src="assets/img/kartu-patra-foto.webp" width="1000" height="1000" alt="" loading="lazy"><div class="keping" id="keping"></div><span class="pin" data-pin="0">1</span><span class="pin" data-pin="1">2</span></div>
+      </div>
+      <p class="tujuan" id="tujuan"><span>Tautan kartu menuju</span><b>cabang lama</b></p>
     </div>
-  </footer>
-
-  <!-- ===================== BAR PESAN MENGAMBANG (HP) ===================== -->
-  <div class="sticky-bar" id="stickyBar" aria-hidden="true">
-    <a class="btn btn--primary btn--lg sticky-bar__order" data-order data-pos="mengambang" href="https://lynk.id/patra" target="_blank" rel="noopener" tabindex="-1">Pesan Sekarang <i data-ic="arrow-right"></i></a>
-    <a class="btn btn--icon sticky-bar__wa" data-wa data-pos="mengambang" href="#" target="_blank" rel="noopener" aria-label="Chat WhatsApp" tabindex="-1"><i data-ic="whatsapp"></i></a>
   </div>
+</section>
 
-  <script src="assets/js/config.js" defer></script>
-  <script src="assets/js/core.js" defer></script>
-  <script src="assets/js/landing.js?v=20261122l" defer></script>
-  <!-- Mode Edit UI: alat lokal, hanya di localhost dengan ?edit (filenya tidak di-deploy) -->
-  <script>if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&]edit\b/.test(location.search)) document.body.appendChild(Object.assign(document.createElement('script'), { src: 'assets/js/edit-mode.js?' + Date.now() }));</script>
+<!-- TEMPAT: kartu yang sama di dudukan bening, latar berganti sesuai jenis usaha -->
+<section class="tempat-bagian" id="usaha" aria-labelledby="usaha-title"><div class="tempat-layar">
+  <div class="tempat__kepala">
+    <h2 id="usaha-title">Taruh di tempat pelanggan Anda berhenti</h2>
+    <div class="tab" role="tablist" aria-label="Pilih jenis usaha" id="tab"><button type="button" role="tab" id="tab-restoran" aria-controls="tempat" aria-selected="false" tabindex="-1" data-foto="restoran" data-fokus="48% 55%" data-letak="Di meja makan" data-saat="Pelanggan tap sambil menunggu tagihan">Restoran</button><button type="button" role="tab" id="tab-kafe" aria-controls="tempat" aria-selected="true" tabindex="0" data-foto="kafe" data-fokus="78% 42%" data-letak="Di meja kasir" data-saat="Pelanggan tap sambil menunggu kopi jadi">Kafe</button><button type="button" role="tab" id="tab-hotel" aria-controls="tempat" aria-selected="false" tabindex="-1" data-foto="hotel" data-fokus="22% 33%" data-letak="Di resepsionis" data-saat="Tamu tap saat check-out, kesannya masih segar">Hotel</button><button type="button" role="tab" id="tab-toko" aria-controls="tempat" aria-selected="false" tabindex="-1" data-foto="toko" data-fokus="62% 30%" data-letak="Di samping kasir" data-saat="Pelanggan tap setelah selesai belanja">Toko &amp; Retail</button><button type="button" role="tab" id="tab-salon" aria-controls="tempat" aria-selected="false" tabindex="-1" data-foto="salon" data-fokus="30% 30%" data-letak="Di depan cermin" data-saat="Pelanggan tap sambil melihat hasil potongannya">Salon &amp; Barber</button><button type="button" role="tab" id="tab-klinik" aria-controls="tempat" aria-selected="false" tabindex="-1" data-foto="klinik" data-fokus="22% 50%" data-letak="Di ruang tunggu" data-saat="Pasien tap sebelum pulang">Klinik</button></div>
+  </div>
+  <div class="tempat" id="tempat" role="tabpanel" aria-labelledby="tab-kafe">
+    <div class="tempat__latar">
+    <img class="tempat__foto" id="fotoLama" src="assets/img/foto/kafe.webp" style="object-position: 78% 42%" width="1600" height="1067" alt="" loading="lazy">
+    <img class="tempat__foto tempat__foto--baru" id="fotoBaru" src="assets/img/foto/kafe.webp" style="object-position: 78% 42%" width="1600" height="1067" alt="" loading="lazy">
+    <div class="permukaan" aria-hidden="true"><i class="cincin" id="cincin"></i></div>
+    </div>
+    <div class="produk produk--tempat" aria-hidden="true"><span class="produk__bayang"></span><span class="dudukan"><i class="dudukan__pelat"></i><i class="dudukan__kaki"><b></b></i></span><div class="kartu"><div class="kartu__badan">
+        <span class="kartu__balik"></span><span class="kartu__tepi"></span>
+        <span class="kartu__muka"><img src="assets/img/kartu-patra-foto.webp" width="1000" height="1000" alt="" draggable="false"><span class="kartu__kilau"></span></span>
+      </div></div><span class="dudukan"><i class="dudukan__kaki dudukan__kaki--depan"><b></b><b></b><b></b></i></span></div>
+    <p class="tempat__teks" aria-live="polite"><b id="letak">Di meja kasir</b><span id="saat">Pelanggan tap sambil menunggu kopi jadi</span></p>
+  </div>
+</div></section>
+
+<!-- PESAN -->
+<section class="beli" id="pesan" aria-labelledby="pesan-title">
+  <div class="beli__peraga" id="peraga">
+    <div class="produk produk--peraga" role="img" aria-label="Kartu PATRA dari dekat"><span class="produk__bayang"></span><div class="kartu"><div class="kartu__badan">
+        <span class="kartu__balik"></span><span class="kartu__tepi"></span>
+        <span class="kartu__muka"><img src="assets/img/kartu-patra-foto.webp" width="1000" height="1000" alt="" draggable="false"><span class="kartu__kilau"></span></span>
+      </div></div></div>
+    <p class="beli__petunjuk">Putar kartunya, boleh dilempar</p>
+  </div>
+  <div class="beli__rincian">
+    <h2 id="pesan-title">Kartu PATRA</h2>
+    <p class="beli__isi">Kartu NFC dan QR yang mengantar pelanggan langsung ke halaman ulasan Google bisnis Anda.</p>
+    <dl class="rincian">
+      <div><dt>Cara pakai</dt><dd>Tap NFC atau scan QR</dd></div>
+      <div><dt>Aplikasi</dt><dd>Tidak perlu</dd></div>
+      <div><dt>Baterai</dt><dd>Tidak perlu</dd></div>
+      <div><dt>Produksi</dt><dd>Umumnya 2–4 hari kerja</dd></div>
+      <div><dt>Pengiriman</dt><dd>Dari Makassar, ongkir sesuai lokasi</dd></div>
+      <div><dt>Harga dan pembayaran</dt><dd>Di halaman Lynk.id</dd></div>
+    </dl>
+    <div class="buka__aksi"><a class="btn btn--utama" data-order data-pos="cta" href="https://lynk.id/patraofficial_id" target="_blank" rel="noopener">Pesan Sekarang<svg class="gel" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8.3a7.4 7.4 0 0 1 0 7.4"/><path d="M9.5 6.2a11.8 11.8 0 0 1 0 11.6"/><path d="M12.9 4.1a15.9 15.9 0 0 1 0 15.8"/><path d="M16.4 2a20.2 20.2 0 0 1 0 20"/></svg></a><a class="btn btn--garis" data-wa data-pos="kontak" href="https://wa.me/62895329042794" target="_blank" rel="noopener">Tanya via WhatsApp</a></div>
+  </div>
+</section>
+
+<!-- TESTIMONI: diisi landing.js, tersembunyi sampai ada testimoni asli -->
+<section class="testi" id="testimoni" aria-labelledby="testimoni-title" hidden>
+  <h2 id="testimoni-title">Kata pemilik usaha</h2>
+  <ul class="testi__daftar" id="testiDaftar"></ul>
+</section>
+
+<!-- FAQ: diisi landing.js -->
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <h2 id="faq-title">Yang sering ditanyakan</h2>
+  <div class="faq__daftar" id="faqDaftar"></div>
+</section>
+
+<!-- KONTAK -->
+<section class="kontak" id="kontak" aria-labelledby="kontak-title">
+  <div class="kontak__info">
+    <h2 id="kontak-title">Masih ragu? Tanya dulu</h2>
+    <p>Kirim pesan, tim kami akan menghubungi Anda lewat WhatsApp.</p>
+    <dl>
+      <div><dt>WhatsApp</dt><dd><a data-wa data-pos="kontak" id="kontakWa" href="https://wa.me/62895329042794" target="_blank" rel="noopener">0895-3290-42794</a></dd></div>
+      <div><dt>Email</dt><dd><a id="kontakEmail" href="mailto:patraofficial.id@gmail.com">patraofficial.id@gmail.com</a></dd></div>
+      <div><dt>Jam layanan</dt><dd id="kontakJam">Senin – Minggu, 06.00 – 23.00 WIB</dd></div>
+    </dl>
+  </div>
+  <form class="formulir" id="leadForm" novalidate>
+    <div class="isian" data-f="nama"><label for="f-nama">Nama lengkap</label><input id="f-nama" name="nama" type="text" autocomplete="name" maxlength="80" required></div>
+    <div class="isian" data-f="bisnis"><label for="f-bisnis">Nama bisnis</label><input id="f-bisnis" name="bisnis" type="text" autocomplete="organization" maxlength="80" required></div>
+    <div class="isian" data-f="jenis"><label for="f-jenis">Jenis usaha</label><select id="f-jenis" name="jenis" required><option value="">Pilih jenis usaha</option><option>Restoran</option><option>Kafe</option><option>Hotel</option><option>Toko / Retail</option><option>Salon &amp; Barbershop</option><option>Klinik</option><option>Bengkel</option><option>Lainnya</option></select></div>
+    <div class="isian" data-f="wa"><label for="f-wa">Nomor WhatsApp</label><input id="f-wa" name="wa" type="tel" inputmode="tel" autocomplete="tel" maxlength="18" placeholder="0812xxxxxxxx" required></div>
+    <div class="isian isian--penuh" data-f="email"><label for="f-email">Email (opsional)</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120"></div>
+    <div class="isian isian--penuh" data-f="pesan"><label for="f-pesan">Pesan (opsional)</label><textarea id="f-pesan" name="pesan" rows="3" maxlength="500" placeholder="Misalnya jumlah cabang atau titik layanan"></textarea></div>
+    <div class="perangkap" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
+    <div class="formulir__kaki"><button class="btn btn--utama" type="submit" id="leadKirim">Kirim pesan</button><p>Data Anda hanya dipakai untuk menghubungi Anda</p></div>
+  </form>
+  <div class="formulir formulir--selesai" id="leadSelesai" hidden tabindex="-1">
+    <h3>Pesan Anda sudah kami terima</h3>
+    <p>Tim PATRA akan segera menghubungi Anda lewat WhatsApp.</p>
+    <a class="btn btn--utama" data-order data-pos="form-sukses" href="https://lynk.id/patraofficial_id" target="_blank" rel="noopener">Pesan Sekarang<svg class="gel" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8.3a7.4 7.4 0 0 1 0 7.4"/><path d="M9.5 6.2a11.8 11.8 0 0 1 0 11.6"/><path d="M12.9 4.1a15.9 15.9 0 0 1 0 15.8"/><path d="M16.4 2a20.2 20.2 0 0 1 0 20"/></svg></a>
+    <button class="tautan" type="button" id="leadLagi">Kirim pesan lain</button>
+  </div>
+</section>
+</main>
+
+<!-- KAKI: meja kasir yang sama seperti di pembuka -->
+<footer class="kaki" id="kaki">
+  <div class="kaki__dinding">
+    <div class="kaki__ajak"><h2>Siap ditaruh di kasir Anda</h2><a class="btn btn--utama" data-order data-pos="footer" href="https://lynk.id/patraofficial_id" target="_blank" rel="noopener">Pesan Sekarang<svg class="gel" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8.3a7.4 7.4 0 0 1 0 7.4"/><path d="M9.5 6.2a11.8 11.8 0 0 1 0 11.6"/><path d="M12.9 4.1a15.9 15.9 0 0 1 0 15.8"/><path d="M16.4 2a20.2 20.2 0 0 1 0 20"/></svg></a></div>
+    <div class="produk produk--kaki" id="produkKaki" aria-hidden="true"><span class="produk__bayang"></span><div class="kartu"><div class="kartu__badan">
+        <span class="kartu__balik"></span><span class="kartu__tepi"></span>
+        <span class="kartu__muka"><img src="assets/img/kartu-patra-foto.webp" width="1000" height="1000" alt="" draggable="false"><span class="kartu__kilau"></span></span>
+      </div></div></div>
+  </div>
+  <div class="meja meja--kaki" id="mejaKaki" aria-hidden="true"><div class="meja__bilah"></div></div>
+  <div class="kaki__depan">
+    <span class="logo-putih" role="img" aria-label="PATRA: Tap, Review, &amp; Upgrade"></span>
+    <nav aria-label="Tautan footer"><b>Jelajahi</b><a href="#cara-kerja">Cara Kerja</a><a href="#keunggulan">Isi Kartu</a><a href="#usaha">Untuk Bisnis</a><a href="#faq">FAQ</a><a href="#kontak">Kontak</a></nav>
+    <div><b>Hubungi</b><a class="" data-wa data-pos="footer" href="https://wa.me/62895329042794" target="_blank" rel="noopener">WhatsApp</a><a id="kakiEmail" href="mailto:patraofficial.id@gmail.com">Email</a><a data-order data-pos="footer" href="https://lynk.id/patraofficial_id" target="_blank" rel="noopener">Lynk.id</a></div>
+    <div><b>Ikuti kami</b><a id="socIg" href="https://www.instagram.com/patraofficial.id" target="_blank" rel="noopener">Instagram</a><a id="socTt" href="https://www.tiktok.com/@patraofficial.id" target="_blank" rel="noopener">TikTok</a></div>
+    <p class="kaki__hak">© <span id="tahun">2026</span> PATRA · #UpgradeYourBusiness</p>
+  </div>
+</footer>
+
+<div class="pelancong" id="pelancong" aria-hidden="true"><div class="kartu"><div class="kartu__badan">
+        <span class="kartu__balik"></span><span class="kartu__tepi"></span>
+        <span class="kartu__muka"><img src="assets/img/kartu-patra-foto.webp" width="1000" height="1000" alt="" draggable="false"><span class="kartu__kilau"></span></span>
+      </div></div></div>
+<div class="bar-pesan" id="barPesan"><a class="btn btn--utama" data-order data-pos="mengambang" href="https://lynk.id/patraofficial_id" target="_blank" rel="noopener">Pesan Sekarang<svg class="gel" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8.3a7.4 7.4 0 0 1 0 7.4"/><path d="M9.5 6.2a11.8 11.8 0 0 1 0 11.6"/><path d="M12.9 4.1a15.9 15.9 0 0 1 0 15.8"/><path d="M16.4 2a20.2 20.2 0 0 1 0 20"/></svg></a><a class="btn btn--wa" data-wa data-pos="mengambang" href="https://wa.me/62895329042794" target="_blank" rel="noopener" aria-label="Chat WhatsApp"><i data-ic="whatsapp"></i></a></div>
+
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/core.js" defer></script>
+<script src="assets/js/landing.js" defer></script>
+<script src="assets/js/gerak.js" defer></script>
+<script src="assets/js/adegan.js" defer></script>
 </body>
 </html>
