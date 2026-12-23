@@ -164,18 +164,31 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .hujan svg { position: absolute; left: 0; top: 0; width: 58px; height: 58px; fill: var(--emas); stroke: var(--emas); stroke-width: 1.4; visibility: hidden; }
 .tulis__tombol { transition: transform .12s; } .tulis__tombol.tekan { transform: scale(.93); }
 
-@media (max-width: 899px) {
-  .buka { width: auto; right: var(--tepi); top: 72px; bottom: auto; justify-content: flex-start; gap: 14px; padding-top: 12px; }
-  .buka h1 { font-size: clamp(36px, 10.4vw, 60px); }
-  .buka__aksi { gap: 8px; }
-  .buka .btn { min-height: 48px; padding: 0 14px; gap: 8px; font-size: 14px; }
+@media (max-width: 899px) and (orientation: portrait), (max-width: 899px) and (min-height: 481px) {
+  .buka { width: auto; right: var(--tepi); top: 72px; bottom: auto; justify-content: flex-start; gap: clamp(8px, 1.7svh, 14px); padding-top: clamp(4px, 1.5svh, 12px); }
+  .buka h1 { font-size: clamp(29px, min(10.4vw, 5.6svh), 60px); }
+  .buka__isi { font-size: clamp(14px, min(4.1vw, 2.2svh), 19px); line-height: 1.5; }
+  .buka .buka__aksi { flex-wrap: nowrap; gap: 8px; }
+  .buka .btn { min-height: 46px; padding: 0 clamp(10px, 3.4vw, 20px); gap: 8px; font-size: clamp(12.5px, 3.6vw, 16px); white-space: nowrap; }
   .langkah li { width: auto; right: var(--tepi); top: 72px; bottom: auto; justify-content: flex-start; gap: 8px; padding-top: 12px; }
-  .langkah h2 { font-size: clamp(56px, 17vw, 96px); }
-  .relung { height: calc(var(--S) * 1.42); top: calc(var(--meja) - var(--S) * 1.4); width: calc(var(--S) * 1.5); left: calc(var(--cx) - var(--S) * .75); }
+  .langkah h2 { font-size: clamp(44px, min(17vw, 9svh), 96px); }
+  .langkah p { font-size: clamp(14.5px, 2.25svh, 19px); }
+  .relung { height: var(--relung); top: calc(var(--meja) - var(--relung)); width: calc(var(--S) * 1.5); left: calc(var(--cx) - var(--S) * .75); }
   .langkah li { height: auto; }
   .papan { padding-top: 60px; }
   .catatan { width: min(74vw, 280px); padding: 0 12px; font-size: 13px; }
-  .keterangan { right: auto; left: var(--tepi); top: 31svh; bottom: auto; color: var(--teks-2); }
+  .keterangan { right: auto; left: var(--tepi); top: var(--contoh); bottom: auto; color: var(--teks-2); }
+}
+@media (max-width: 899px) and (max-height: 600px), (max-width: 340px) { .buka__jenis, .buka .btn .gel { display: none; } }
+@media (max-width: 340px) { .catatan { gap: 8px; padding: 0 8px; font-size: 12px; } .catatan > b { width: 32px; height: 32px; } }
+/* HP mendatar: tulisan di kiri, benda di kanan, semuanya lebih kecil */
+@media (max-width: 999px) and (max-height: 480px) and (orientation: landscape) {
+  .panggung { min-height: 280px; }
+  .buka { gap: 8px; width: 42vw; padding-top: 66px; }
+  .buka h1 { font-size: 26px; } .buka__isi { font-size: 13px; line-height: 1.4; } .buka .buka__aksi { flex-wrap: nowrap; gap: 8px; }
+  .buka .btn { min-height: 40px; padding: 0 14px; font-size: 13px; white-space: nowrap; }
+  .langkah li { padding-top: 60px; gap: 8px; } .langkah h2 { font-size: 48px; } .langkah p { font-size: 14px; }
+  .papan { padding-top: 46px; font-size: 14px; } .catatan { width: 266px; font-size: 12px; } .keterangan { bottom: 6px; }
 }
 
 /* ---------- Struk: yang lama diremas dan dilempar, yang baru tercetak ---------- */
@@ -194,7 +207,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .kertas li::before { content: counter(n); color: var(--teks-2); }
 .kertas li span { background: linear-gradient(var(--marun), var(--marun)) 0 52% / 0 2px no-repeat; transition: background-size .3s var(--keluar), color .3s; }
 .kertas .coret span { background-size: 100% 2px; color: var(--teks-2); }
-.kertas__total { display: flex; justify-content: space-between; font-size: 19px; }
+.kertas__total { display: flex; gap: 12px; justify-content: space-between; font-size: 19px; }
 .kertas__total b { font-weight: 500; }
 .kertas__kaki { margin-top: 16px; color: var(--teks-2); font-size: 14px; }
 .kertas--lama .kertas__total b { color: var(--marun); }
@@ -239,8 +252,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 [data-pin="0"] { left: 87%; top: 15%; } [data-pin="1"] { left: 82%; top: 72%; } [data-pin="2"] { left: 22%; top: 84%; } [data-pin="3"] { left: 14%; top: 88%; }
 
 @media (max-width: 899px) {
-  .urai__panggung { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 0; padding: 80px var(--tepi) 104px; }
-  .urai__ruang { grid-row: 1; --K: min(48vw, 21svh); }
+  .urai__panggung { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 0; min-height: min(600px, 100svh); padding: 78px var(--tepi) 92px; }
+  /* besar kartu mengikuti ruang di atas judul (cqh), jadi lapisannya tidak pernah menimpa tulisan */
+  .urai__ruang { grid-row: 1; container-type: size; } .urai__benda { --K: min(48vw, 54cqh); }
+  .tujuan { gap: 8px; padding: 9px 16px; font-size: 13px; } .tujuan b { font-size: 14px; }
   .pin { width: 28px; height: 28px; margin: -14px; font-size: 13px; }
   .urai h2 { font-size: 30px; }
   .urai__daftar { margin-top: 16px; }
@@ -291,14 +306,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .tab button { flex: none; }
   .tempat-layar { padding: 86px var(--tepi) 100px; }
   .tempat { --meja: 55%; }
-  .tempat > * { --S: min(54vw, 50cqh, 420px); }
+  .tempat > * { --S: min(54vw, (100cqh - 165px) / 1.17, 420px); }
   .tempat__latar { border-radius: 20px; }
   .tempat__foto { height: 59%; }
   .produk--tempat { left: 50%; top: min(76%, calc(100% - 150px)); }
   .tempat__teks { right: 16px; max-width: none; }
 }
 /* layar sangat pendek (HP mendatar): tidak menempel, kartu di kanan dan keterangan di kiri */
-@media (max-height: 559px) {
+@media (max-height: 559px) and (orientation: landscape) {
   .tempat-bagian { height: auto; scroll-margin-top: -76px; }
   .tempat-layar { position: relative; }
   .tempat > * { --S: min(27vw, 60cqh); }
@@ -412,3 +427,25 @@ html:not(.gerak) .langkah { display: grid; grid-template-columns: repeat(auto-fi
 html:not(.gerak) .langkah li { position: static; width: auto; justify-content: flex-start; padding: 0; opacity: 1; visibility: visible; }
 html:not(.gerak) .langkah h2 { font-size: 48px; }
 .dok-struk { --S: 220px; } .dok-struk .kartu { filter: drop-shadow(0 6px 8px rgb(20 40 28 / .28)); }
+
+/* ---------- HP pendek: tulisan dirapatkan supaya gambar tetap punya ruang ---------- */
+@media (max-width: 899px) and (max-height: 620px) and (orientation: portrait) {
+  .urai h2 { font-size: 23px; } .urai__daftar { gap: 2px; margin-top: 10px; }
+  .urai__daftar li { padding: 3px 0 3px 14px; } .urai__daftar h3 { font-size: 15.5px; } .urai__daftar p { margin-top: 2px; font-size: 13.5px; line-height: 1.4; }
+  .tempat-layar { min-height: 440px; padding-top: 80px; } .tempat__kepala h2 { font-size: clamp(22px, 6.7vw, 30px); }
+  .tempat > * { --S: min(54vw, (100cqh - 128px) / 1.17); } .produk--tempat { top: calc(100% - 116px); }
+  .tempat__teks { bottom: 12px; padding: 9px 14px; font-size: 13px; } .tempat__teks b { font-size: 16px; }
+  .menu nav a { font-size: 32px; }
+}
+/* ---------- HP mendatar: dua kolom, tombol Pesan pindah ke header ---------- */
+@media (max-width: 999px) and (max-height: 480px) and (orientation: landscape) {
+  .bar-pesan { display: none; }
+  .urai__panggung { grid-template: minmax(0, 1fr) / minmax(0, 1.1fr) minmax(0, 1fr); gap: 3vw; min-height: 300px; padding: 76px var(--tepi) 12px; }
+  .urai__ruang { grid-row: auto; container-type: size; } .urai__benda { --K: min(26vw, 50cqh); }
+  .urai h2 { font-size: 22px; } .urai__daftar { gap: 2px; margin-top: 8px; } .urai__daftar li { padding: 3px 0 3px 14px; }
+  .urai__daftar h3 { font-size: 15px; } .urai__daftar p { margin-top: 2px; font-size: 13px; line-height: 1.4; }
+  .tujuan { padding: 8px 14px; font-size: 12px; } .tujuan b { font-size: 13px; }
+  .tempat-layar { min-height: 420px; padding-bottom: 20px; }
+  .menu { overflow-y: auto; } .menu nav { grid-template-columns: repeat(3, auto); justify-content: start; gap: 6px 36px; } .menu nav a { font-size: 25px; }
+}
+@media (max-width: 899px) and (max-height: 480px) and (orientation: landscape) { .nav__pesan { display: inline-flex; margin-left: auto; } .nav .nav__buka { margin-left: 0; } }

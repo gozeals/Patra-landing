@@ -24,10 +24,18 @@
   function siapkanHuruf() { hurufJudul = pecah(judul); hurufLangkah = langkah.map(li => pecah(li.querySelector('h2'))); }
   function ukur() {
     W = panggung.clientWidth; H = panggung.clientHeight;
-    const hp = W < 900, S = hp ? Math.min(W * .46, H * .235) : Math.min(W * .235, H * .4), garis = H * (hp ? .845 : .775);
-    const cx = W * (hp ? .33 : .645), Tp = S * (hp ? 1.62 : 1.5), bata = jepit(H * .075, 56, 70);
-    L = { hp, S, garis, cx, Tp, bata, besar: Math.min(H * (hp ? .54 : .8) / Tp, hp ? 9 : W * .3 / (Tp * .476)), jumlah: hp ? 3 : 4, xAkhir: W * (hp ? .43 : .6) };
-    for (const [k, v] of [['--S', S], ['--meja', garis], ['--cx', cx], ['--bata', bata]]) panggung.style.setProperty(k, v + 'px');
+    // datar: HP mendatar. hp: HP dan tablet tegak, tulisan di atas dan benda di bawahnya.
+    const datar = W < 1000 && innerHeight < 480 && W > innerHeight, hp = W < 900 && !datar;
+    const garis = hp ? Math.min(H * .86, Math.max(H - 100, H * .82)) : H * (datar ? .88 : .775), cx = W * (hp ? .33 : .645);
+    // Di HP semua benda mengisi ruang yang tersisa di bawah tulisan, jadi tombol dan keterangan tidak pernah tertutup
+    const ujung = [$('aksiHero').offsetTop + $('aksiHero').offsetHeight + buka.offsetTop, ...langkah.map(li => { const k = li.querySelector('p'); return li.offsetTop + k.offsetTop + k.offsetHeight; })];
+    const S = hp ? Math.max(92, Math.min(W * .46, H * .235, (garis - ujung[0] - 14) / 1.17)) : Math.min(W * .235, H * .4), Tp = S * (hp ? 1.62 : 1.5);
+    const bata = hp || datar ? jepit(H * .075, 46, 70) : jepit(H * .075, 56, 70), ruang = garis - ujung[3] - 30;       // ruang tumpukan ulasan
+    const jumlah = datar ? 2 : !hp ? 4 : ruang - 3 * bata > S * .5 ? 3 : 2, sAkhir = hp ? jepit((ruang - jumlah * bata) / (S * 1.15), .4, .8) : .62;
+    const atasHp = Math.max(H * .36, ujung[2] + 16), tinggiHp = Math.max(190, Math.min(H * .56, Math.min(H, innerHeight) - 78 - atasHp));   // HP saat mendekat, di atas bar pesan
+    L = { hp: W < 900, tegak: hp, datar, S, garis, cx, Tp, bata, ujung, sAkhir, jumlah, yDekat: hp ? atasHp + tinggiHp / 2 : H * (datar ? .56 : .52),
+      besar: hp ? Math.min(tinggiHp, W * 1.3) / Tp : Math.min(H * .8 / Tp, W * .3 / (Tp * .476)), xAkhir: W * (hp ? .43 : .6) };
+    for (const [k, v] of [['--S', S], ['--meja', garis], ['--cx', cx], ['--bata', bata], ['--contoh', ujung[3] + 6], ['--relung', Math.min(S * 1.4, garis - ujung[0] - 6)]]) panggung.style.setProperty(k, v + 'px');
     meja.ukur();
     const simpan = (el, induk) => ({ el, x: induk.offsetLeft + el.offsetLeft + el.offsetWidth / 2, y: induk.offsetTop + el.offsetTop, t: el.offsetHeight });
     hurufJudul = hurufJudul.map(h => simpan(h.el || h, buka));
@@ -39,7 +47,7 @@
   let masuk = gerak ? 0 : 1, pLalu = 0, mLalu = 0;
 
   function gambarCerita(p, now) {
-    const { hp, S, garis, cx, Tp, bata, besar, jumlah, xAkhir } = L;
+    const { tegak: hp, S, garis, cx, Tp, bata, besar, jumlah, xAkhir, sAkhir, ujung, yDekat } = L;
     const lewati = t => p >= t && pLalu < t || p < t && pLalu >= t;                    // titik kejadian terlewati, maju atau mundur
     const mulaiUlasan = i => .7 + i * (hp ? .075 : .058);
 
@@ -49,7 +57,6 @@
     document.documentElement.classList.toggle('pembuka', masuk < .5);
 
     /* --- Kartu: bersandar di meja, lalu terangkat tumpukan ulasan --- */
-    const sAkhir = hp ? .8 : .62;
     const k = kunci(p, [[0, { x: cx, s: 1 }], [.1, { x: cx, s: 1 }], [.2, { x: hp ? W * .4 : cx, s: 1.1 }], [.32, { x: hp ? W * .4 : cx, s: 1.1 }],
       [.43, { x: hp ? W * .2 : W * .53, s: hp ? .8 : .9 }], [.6, { x: hp ? W * .2 : W * .53, s: hp ? .8 : .9 }], [.69, { x: xAkhir, s: sAkhir }], [1, { x: xAkhir, s: sAkhir }]]);
     let tingkat = 0;
@@ -94,15 +101,15 @@
       g.forEach((h, i) => {
         const m = lewat(ruas(p, a + i * .005, a + .05 + i * .005)), x = Math.pow(ruas(p, b + acak(i + n) * .02, b + .045 + acak(i + n) * .02), 2);
         const gepeng = n === 0 ? bukit(p, TAP - .004, TAP + .03 + i * .004) : 0;                      // "Tap" ikut tertekan
-        const tangga = n === 2 ? ruas(p, .74, .96) * i * H * (hp ? .006 : .014) : 0;                  // "Upgrade" menaiki tangga
+        const tangga = n === 2 ? ruas(p, .74, .96) * i * H * (hp ? .004 : .014) : 0;                  // "Upgrade" menaiki tangga
         h.el.style.transform = `translate3d(0,${(jatuh(h) * (1 - m + x) - tangga + gepeng * h.t * .12).toFixed(1)}px,0) rotate(${((acak(i + 20 * n) - .5) * 80 * x).toFixed(1)}deg) scale(${1 + gepeng * .1},${1 - gepeng * .32})`;
       });
     });
 
     /* --- Ponsel --- */
-    const nx = k.x + S * .37 * k.s, ny = garis - S * .94 * k.s, tx = nx + S * (hp ? .3 : .34), ty = ny + S * .33;
-    const diam = { x: W * (hp ? .79 : .88), y: garis - Tp * .52, r: 10, s: 1 }, tempel = { x: tx, y: ty, r: -12, s: 1 };
-    const dekat = { x: W * (hp ? .56 : .77), y: H * (hp ? .67 : .52), r: hp ? 0 : 3, s: besar }, tepi = { x: W * (hp ? .98 : .89), y: garis - Tp * .5, r: 6, s: hp ? .86 : .94 };
+    const nx = k.x + S * .37 * k.s, ny = garis - S * .94 * k.s, tx = nx + S * (hp ? .3 : .34), ty = hp ? Math.max(ny + S * .33, ujung[1] + 14 + Tp * .55) : ny + S * .33;
+    const diam = { x: W * (hp ? .79 : .88), y: hp ? Math.max(garis - Tp * .52, ujung[0] + 12 + Tp * .54) : garis - Tp * .52, r: 10, s: 1 }, tempel = { x: tx, y: ty, r: -12, s: 1 };
+    const dekat = { x: W * (hp ? .56 : .77), y: yDekat, r: hp ? 0 : 3, s: besar }, tepi = { x: W * (hp ? .98 : .89), y: hp ? Math.max(garis - Tp * .5, ujung[3] + 12 + Tp * .46) : garis - Tp * .5, r: 6, s: hp ? .86 : .94 };
     const f = kunci(p, [[0, diam], [.1, diam], [.19, { x: tx + S * .5, y: ty - S * .2, r: 16, s: 1 }], [TAP, tempel], [.32, tempel], [.42, dekat], [.6, dekat], [.68, tepi], [1, tepi]]);
     let hentak = 0;
     for (let i = 0; i < 5; i++) hentak += bukit(p, .463 + i * .018, .481 + i * .018) * 9;              // tiap bintang mendarat
@@ -139,8 +146,9 @@
       el.style.visibility = q > 0 ? 'visible' : 'hidden';
       if (!q) return;
       if (lewati(a + LAMA)) meja.ombak(xAkhir, 9, now);
-      const x = campur(tepi.x, xAkhir + [0, 7, -6, 4][i], halus(q)), y = campur(garis - Tp * .95 * tepi.s, garis - (i + .5) * bata, q) - Math.sin(Math.PI * q) * H * (hp ? .16 : .24) + meja.di(xAkhir, now) * q;
-      el.style.transform = `translate3d(${x - el.offsetWidth / 2}px,${y - bata / 2}px,0) rotate(${campur(i % 2 ? 380 : -380, [-.8, 1, -1.2, .6][i], lewat(q))}deg) scale(${campur(.35, 1, ruas(q, 0, .5))})`;
+      const mulaiY = hp ? tepi.y - Tp * .3 : garis - Tp * .95 * tepi.s, lompat = hp ? jepit((mulaiY + garis) / 2 - ujung[3] - bata * 1.6, 0, H * .16) : H * (L.datar ? .1 : .24);
+      const x = campur(tepi.x, xAkhir + [0, 7, -6, 4][i], halus(q)), y = campur(mulaiY, garis - (i + .5) * bata, q) - Math.sin(Math.PI * q) * lompat + meja.di(xAkhir, now) * q;
+      el.style.transform = `translate3d(${x - el.offsetWidth / 2}px,${y - bata / 2}px,0) rotate(${campur((i % 2 ? 1 : -1) * (hp ? 26 : 380), [-.8, 1, -1.2, .6][i], lewat(q))}deg) scale(${campur(.35, 1, ruas(q, 0, .5))})`;
     });
     $('keterangan').style.opacity = ruas(p, .8, .86);
     papan.forEach(el => { el.style.transform = `translate3d(0,${meja.di(el.offsetLeft + 40, now).toFixed(1)}px,0)`; });
@@ -390,6 +398,7 @@
   addEventListener('scroll', bangun, { passive: true });
   addEventListener('resize', () => { ukur(); mejaK.ukur(); bangun(); });
   document.fonts?.ready.then(() => { ukur(); bangun(); });
+  new ResizeObserver(() => { ukur(); bangun(); }).observe($('heroSub'));                 // teks dari panel admin bisa lebih panjang
   // Judul diganti dari panel admin → pecah ulang menjadi huruf
   new MutationObserver(() => { if (!judul.querySelector('.hrf')) { siapkanHuruf(); ukur(); bangun(); } }).observe(judul, { childList: true });
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
