@@ -47,6 +47,8 @@
     const simpan = (el, induk) => ({ el, x: induk.offsetLeft + el.offsetLeft + el.offsetWidth / 2, y: induk.offsetTop + el.offsetTop, t: el.offsetHeight });
     hurufJudul = hurufJudul.map(h => simpan(h.el || h, buka));
     hurufLangkah = hurufLangkah.map((g, i) => g.map(h => simpan(h.el || h, langkah[i])));
+    // Tinggi keterangan disamakan, jadi daftar dan kartunya tidak goyang saat berganti langkah
+    $('uraiDaftar').style.setProperty('--t', Math.max(...daftar.map(li => li.querySelector('.ket p').offsetHeight)) + 'px');
     letakBintang = $('bintang').offsetTop + 14; L.lebarCatatan = catatan[0].offsetWidth;
   }
 
@@ -173,23 +175,52 @@
 
   /* =============== 2. KARTU TERURAI =============== */
   const urai = $('keunggulan'), ruangUrai = urai.querySelector('.urai__ruang'), benda = $('uraiBenda'), daftar = [...$('uraiDaftar').children], pin = [...benda.querySelectorAll('.pin')];
-  const keping = $('keping'), tujuan = $('tujuan'), katanya = tujuan.querySelector('b'), poseUrai = { rx: 0, ry: 0, rz: 0 };
-  const DARI = 'cabang lama', KE = 'cabang baru', HURUF = 'abcdefghijklmnopqrstuvwxyz', KISI = 9, U = 100 / KISI, LEBAR = 21.6 / KISI;
+  const keping = $('keping'), poseUrai = { rx: 0, ry: 0, rz: 0 }, utusan = $('utusan');
+  const BATAS_URAI = [.02, .28, .5, .7, .97], TUJU_URAI = [.25, .44, .6, .95], miring = { x: 0, y: 0, tx: 0, ty: 0 };      // kapan tiap langkah mulai; ke mana guliran saat judulnya diklik
+  const lapisDasar = benda.querySelector('.lapis--dasar'), lapisMuka = benda.querySelector('.lapis--muka'), bantu = [...benda.querySelectorAll('.bantu')], bayangUrai = [...benda.querySelectorAll('.lapis__bayang')], tetes = [...benda.querySelectorAll('.tetes')];
+  const rel = daftar.slice(0, -1).map(li => { const i = document.createElement('i'); i.className = 'rel'; li.append(i); return i; });     // garis antar nomor yang terisi mengikuti guliran
+  let aktifLalu = -1;
+  // Keterangan dipecah per kata supaya muncul berurutan
+  if (gerak) daftar.forEach(li => { const k = li.querySelector('p'); k.innerHTML = k.textContent.trim().split(/\s+/).map((t, i) => `<span style="--i:${i}">${t}</span>`).join(' '); });
+  const KISI = 9, U = 100 / KISI, LEBAR = 21.6 / KISI;
   const potong = Array.from({ length: KISI * KISI }, (_, n) => {
     const i = document.createElement('i'), kx = n % KISI, ky = Math.floor(n / KISI), geser = (awal, k) => (awal + k * LEBAR) / (100 - LEBAR) * 100;
     i.style.cssText = `left:${kx * U}%;top:${ky * U}%;width:${U + .3}%;height:${U + .3}%;background-size:${100 / LEBAR * 100}% auto;background-position:${geser(71.3, kx)}% ${geser(71.9, ky)}%`;
     keping.append(i);
     return { i, tunda: Math.hypot(kx - KISI + 1, ky - KISI + 1) / 14, tinggi: .25 + acak(n) * .75, putar: (acak(n + 50) - .5) * 200 };
   });
+  /** Titik terbang dari nomor di daftar ke nomor yang sama di kartu, lalu nomor di kartu memantul. */
+  function utus(n) {
+    const titik = el => { const r = el.getBoundingClientRect(), q = utusan.parentElement.getBoundingClientRect(); return [r.left + r.width / 2 - q.left, r.top + r.height / 2 - q.top]; };
+    const [ax, ay] = titik(daftar[n].querySelector('.nomor')), sasaran = pin.find(el => +el.dataset.pin === n), [bx, by] = titik(sasaran), naik = Math.min(120, Math.abs(bx - ax) * .16 + 30);
+    utusan.getAnimations().forEach(x => x.cancel());
+    utusan.animate(Array.from({ length: 13 }, (_, i) => { const t = i / 12, e = halus(t); return { transform: `translate(${campur(ax, bx, e)}px,${campur(ay, by, e) - Math.sin(Math.PI * t) * naik}px) scale(${campur(.7, 1.3, Math.sin(Math.PI * t))})`, opacity: t === 0 || t === 1 ? 0 : 1 }; }), { duration: 560, easing: 'linear' });
+    sasaran.animate([{ scale: 1 }, { scale: 1.55, offset: .4 }, { scale: 1 }], { duration: 460, delay: 470, easing: 'cubic-bezier(.3,.7,.3,1)' });
+  }
   function gambarUrai(p) {
     const rebah = halus(ruas(p, .03, .2)) * (1 - halus(ruas(p, .84, .96)));
-    poseUrai.rx = 57 * rebah; poseUrai.rz = -40 * rebah;
-    benda.style.setProperty('--rx', poseUrai.rx + 'deg'); benda.style.setProperty('--rz', poseUrai.rz + 'deg');
-    benda.style.setProperty('--buka', Math.max(0, lewat(ruas(p, .1, .25)) * (1 - lewat(ruas(p, .72, .8)))));   // meledak terbuka, menutup dengan hentakan
+    // Di laptop, kartu terus berputar pelan mengikuti guliran dan kursor. Di HP diam di tiap langkah supaya tetap ringan.
+    poseUrai.rx = (57 - miring.y * 5) * rebah; poseUrai.rz = (-40 - (L.hp ? 0 : 14 * (halus(ruas(p, .2, .72)) - .5)) + miring.x * 9) * rebah;
+    // Lapis bawah lepas lebih dulu, lalu kartu terangkat. Menutupnya juga berurutan. Saat chip dibahas, kartu naik lagi supaya antenanya terlihat.
+    const bawah = lewat(ruas(p, .09, .2)) * (1 - lewat(ruas(p, .71, .77))), atasnya = lewat(ruas(p, .13, .26)) * (1 - lewat(ruas(p, .74, .81))), intip = halus(ruas(p, .47, .54)) * (1 - halus(ruas(p, .68, .74)));
+    // Transform dipasang langsung ke tiap lapis, bukan lewat variabel CSS: variabel di induk memaksa browser menghitung ulang semua isinya
+    const Ku = L.K, buka3 = jepit((bawah + atasnya) / 2, 0, 1), zd = -.46 * Math.max(0, bawah) * Ku, zm = (.46 * Math.max(0, atasnya) + (L.hp ? .08 : .16) * intip) * Ku;
+    const rx = poseUrai.rx.toFixed(2), rz = poseUrai.rz.toFixed(2), hadap = `rotateZ(${-rz}deg) rotateX(${-rx}deg)`;
+    benda.style.transform = `translateY(${(buka3 * .06 * Ku).toFixed(2)}px) rotateX(${rx}deg) rotateZ(${rz}deg)`;
+    lapisDasar.style.transform = `translateZ(${zd.toFixed(2)}px)`; lapisMuka.style.transform = `translateZ(${(zm + 2).toFixed(2)}px)`;
+    for (const el of bantu) { el.style.transform = `translateZ(${zd.toFixed(2)}px) rotateZ(40deg) rotateX(90deg) scaleY(${((zm - zd) / Ku).toFixed(4)})`; el.style.opacity = buka3.toFixed(3); }
+    for (const el of bayangUrai) el.style.opacity = (buka3 * .34).toFixed(3);
+    for (const el of pin) { el.style.transform = `translateZ(${Math.max(Ku * .06, 18).toFixed(1)}px) ${hadap}`; el.style.opacity = buka3.toFixed(3); }
     const aktif = p < .28 ? 0 : p < .5 ? 1 : p < .7 ? 2 : 3;
-    daftar.forEach((el, i) => el.classList.toggle('aktif', i === aktif));
-    pin.forEach(el => el.classList.toggle('aktif', +el.dataset.pin === aktif));
-    benda.dataset.aktif = aktif;
+    rel.forEach((el, i) => { el.style.transform = `scaleY(${i < aktif ? 1 : i > aktif ? 0 : ruas(p, BATAS_URAI[i], BATAS_URAI[i + 1]).toFixed(3)})`; });
+    if (aktif === 2) for (const el of tetes) { el.style.setProperty('--dari', zm.toFixed(1) + 'px'); el.style.setProperty('--hadap', hadap); }
+    if (aktif !== aktifLalu) {
+      daftar.forEach((el, i) => { el.classList.toggle('aktif', i === aktif); el.classList.toggle('lewat', i < aktif); });
+      pin.forEach(el => el.classList.toggle('aktif', +el.dataset.pin === aktif));
+      benda.dataset.aktif = aktif;
+      if (gerak && aktifLalu >= 0 && p > .1) utus(aktif);
+      aktifLalu = aktif;
+    }
     // Kode QR lepas dari kartu, beterbangan, lalu menyusun diri lagi
     const K = L.K, terbang = p > .28 && p < .54;
     keping.style.display = p > .2 && p < .6 ? '' : 'none'; keping.style.opacity = terbang ? 1 : 0;   // 81 keping hanya dimuat menjelang dipakai
@@ -197,10 +228,6 @@
       const z = halus(bukit(p, .29 + o.tunda * .06, .46 + o.tunda * .06)) * o.tinggi;
       o.i.style.transform = `translate3d(${z * o.putar * .12}px,${-z * o.putar * .1}px,${z * K * .62}px) rotateX(${z * o.putar}deg) rotateZ(${z * o.putar * .6}deg)`;
     }
-    // Tautan berganti seperti papan jadwal, kartunya tetap
-    const t = ruas(p, .8, .92);
-    tujuan.style.opacity = ruas(p, .74, .79) * (1 - ruas(p, .975, 1));
-    tulis(katanya, [...KE].map((c, i) => { const q = t * 1.6 - i * .055; return q <= 0 ? DARI[i] : q >= .4 || c === ' ' ? c : HURUF[Math.floor(q * 60 + i * 7) % 26]; }).join(''));
   }
 
   /* =============== 3. SATU KARTU, BERPINDAH DARI BAGIAN KE BAGIAN =============== */
@@ -259,7 +286,10 @@
     if (ss < atas(cerita) + tinggi(cerita) || pLalu < 1 || mLalu < 1) hidup = gambarCerita(maju(cerita, ss), now);
     hidup = domino.gambar((ss - atas(bagDomino)) / VH, dt) || hidup;
     panggung.classList.toggle('jauh', ss > atas(cerita) + tinggi(cerita) + VH * .5 && pLalu === 1 && mLalu === 1);   // lapisan gambarnya dilepas (lihat .jauh di landing.css)
-    const u = maju(urai, ss); if (u !== pUrai) gambarUrai(pUrai = u);
+    miring.x += (miring.tx - miring.x) * ikut * .6; miring.y += (miring.ty - miring.y) * ikut * .6;
+    const bergoyang = Math.abs(miring.tx - miring.x) + Math.abs(miring.ty - miring.y) > .002, u = maju(urai, ss);
+    if (u !== pUrai || bergoyang) gambarUrai(pUrai = u);
+    hidup = bergoyang || hidup;
     gambarPelancong(ss);
     for (const langkahi of [lempar, jatuhKaki]) hidup = langkahi(dt, now) || hidup;
     if (hidup || ss !== y || masuk < 1 || Math.abs(kursor.tx - kursor.x) + Math.abs(kursor.ty - kursor.y) > .002) requestAnimationFrame(putar); else jalan = false;
@@ -350,6 +380,7 @@
   siapkanHuruf(); ukur(); mejaK.ukur(); panggung.classList.add('siap');
   if (!gerak) {
     const diam = () => { ukur(); mejaK.ukur(); gambarCerita(0, 0); gambarUrai(.27); langkah.forEach(el => { el.removeAttribute('style'); el.querySelectorAll('[style]').forEach(x => x.removeAttribute('style')); }); };
+    daftar.forEach(li => { li.querySelector('button').disabled = true; });                // semua keterangan sudah terbuka, tidak ada yang perlu diklik
     cerita.append($('langkah')); diam(); addEventListener('resize', diam);
     return;
   }
@@ -370,7 +401,11 @@
       meja.ditekan = e.clientY - panggung.getBoundingClientRect().top > L.garis - 30; meja.tekan(e.clientX); bangun();
     });
     panggung.addEventListener('pointerleave', () => { meja.ditekan = false; bangun(); });
+    urai.addEventListener('pointermove', e => { miring.tx = e.clientX / W - .5; miring.ty = e.clientY / VH - .5; bangun(); });
+    urai.addEventListener('pointerleave', () => { miring.tx = miring.ty = 0; bangun(); });
   }
+  // Klik judul di daftar: halaman bergulir ke langkah itu
+  daftar.forEach((li, i) => li.querySelector('button').addEventListener('click', () => scrollTo({ top: atas(urai) + (tinggi(urai) - VH) * TUJU_URAI[i], behavior: 'smooth' })));
   // Ketuk kartu atau meja kapan saja: gelombang dari titik ketukan
   panggung.addEventListener('click', e => { if (!e.target.closest('a')) { meja.ombak(e.clientX, 26, performance.now()); bangun(); } });
   const lihat = new IntersectionObserver(es => es.forEach(e => {
