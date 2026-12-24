@@ -5,8 +5,11 @@
   const { jepit, ruas, campur, halus, lewat, pantul, acak, kunci, Meja, pecah } = window.Gerak;
   const $ = id => document.getElementById(id);
   const gerak = document.documentElement.classList.contains('gerak');
-  const atas = el => el.getBoundingClientRect().top + scrollY;
-  const tengah = el => atas(el) + el.offsetHeight / 2;
+  // Letak dan tinggi tiap bagian dibaca sekali, lalu dipakai ulang tiap bingkai. Dibaca lagi hanya saat ukuran halaman berubah.
+  const letak = new Map();
+  const ingat = el => { let k = letak.get(el); if (!k) letak.set(el, k = { y: el.getBoundingClientRect().top + scrollY, t: el.offsetHeight }); return k; };
+  const atas = el => ingat(el).y, tinggi = el => ingat(el).t, tengah = el => atas(el) + tinggi(el) / 2;
+  const tulis = (el, x) => { if (el.textContent !== x) el.textContent = x; };
   const putar3 = p => `rotateX(${p.rx.toFixed(2)}deg) rotateY(${p.ry.toFixed(2)}deg) rotateZ(${p.rz.toFixed(2)}deg)`;
   const bukit = (p, a, b) => Math.sin(Math.PI * ruas(p, a, b));                       // naik lalu turun di antara a dan b
   const tunggu = ms => new Promise(r => setTimeout(r, ms));
@@ -19,28 +22,32 @@
   const TULISAN = 'Pelayanannya ramah dan cepat. Pasti balik lagi.', KOSONG = ketikan.textContent;
   const BATAS = [[.12, .33], [.37, .6], [.64, 9]], TAP = .222, LAMA = .085;         // kapan tiap langkah masuk dan pergi; kapan ponsel menyentuh kartu
   const poseHero = { rx: 4, ry: -14, rz: 0 };
-  let W = 0, H = 0, L = {}, hurufJudul = [], hurufLangkah = [], letakBintang = 0;
+  // Tinggi layar yang tetap (svh). innerHeight berubah tiap kali bilah alamat di HP muncul atau hilang, dan itu membuat benda meloncat.
+  const penggaris = document.createElement('i');
+  penggaris.style.cssText = 'position:absolute;left:0;top:0;height:100svh;visibility:hidden;pointer-events:none'; document.body.append(penggaris);
+  const tinggiLayar = () => penggaris.offsetHeight || innerHeight;
+  let W = 0, H = 0, VH = tinggiLayar(), L = {}, hurufJudul = [], hurufLangkah = [], letakBintang = 0;
 
   function siapkanHuruf() { hurufJudul = pecah(judul); hurufLangkah = langkah.map(li => pecah(li.querySelector('h2'))); }
   function ukur() {
-    W = panggung.clientWidth; H = panggung.clientHeight;
+    letak.clear(); panggung.classList.remove('jauh'); VH = tinggiLayar(); W = panggung.clientWidth; H = panggung.clientHeight;
     // datar: HP mendatar. hp: HP dan tablet tegak, tulisan di atas dan benda di bawahnya.
-    const datar = W < 1000 && innerHeight < 480 && W > innerHeight, hp = W < 900 && !datar;
+    const datar = W < 1000 && VH < 480 && W > VH, hp = W < 900 && !datar;
     const garis = hp ? Math.min(H * .86, Math.max(H - 100, H * .82)) : H * (datar ? .88 : .775), cx = W * (hp ? .33 : .645);
     // Di HP semua benda mengisi ruang yang tersisa di bawah tulisan, jadi tombol dan keterangan tidak pernah tertutup
     const ujung = [$('aksiHero').offsetTop + $('aksiHero').offsetHeight + buka.offsetTop, ...langkah.map(li => { const k = li.querySelector('p'); return li.offsetTop + k.offsetTop + k.offsetHeight; })];
     const S = hp ? Math.max(92, Math.min(W * .46, H * .235, (garis - ujung[0] - 14) / 1.17)) : Math.min(W * .235, H * .4), Tp = S * (hp ? 1.62 : 1.5);
     const bata = hp || datar ? jepit(H * .075, 46, 70) : jepit(H * .075, 56, 70), ruang = garis - ujung[3] - 30;       // ruang tumpukan ulasan
     const jumlah = datar ? 2 : !hp ? 4 : ruang - 3 * bata > S * .5 ? 3 : 2, sAkhir = hp ? jepit((ruang - jumlah * bata) / (S * 1.15), .4, .8) : .62;
-    const atasHp = Math.max(H * .36, ujung[2] + 16), tinggiHp = Math.max(190, Math.min(H * .56, Math.min(H, innerHeight) - 78 - atasHp));   // HP saat mendekat, di atas bar pesan
+    const atasHp = Math.max(H * .36, ujung[2] + 16), tinggiHp = Math.max(190, Math.min(H * .56, Math.min(H, VH) - 78 - atasHp));   // HP saat mendekat, di atas bar pesan
     L = { hp: W < 900, tegak: hp, datar, S, garis, cx, Tp, bata, ujung, sAkhir, jumlah, yDekat: hp ? atasHp + tinggiHp / 2 : H * (datar ? .56 : .52),
-      besar: hp ? Math.min(tinggiHp, W * 1.3) / Tp : Math.min(H * .8 / Tp, W * .3 / (Tp * .476)), xAkhir: W * (hp ? .43 : .6) };
+      besar: hp ? Math.min(tinggiHp, W * 1.3) / Tp : Math.min(H * .8 / Tp, W * .3 / (Tp * .476)), xAkhir: W * (hp ? .43 : .6), K: benda.offsetWidth };
     for (const [k, v] of [['--S', S], ['--meja', garis], ['--cx', cx], ['--bata', bata], ['--contoh', ujung[3] + 6], ['--relung', Math.min(S * 1.4, garis - ujung[0] - 6)]]) panggung.style.setProperty(k, v + 'px');
     meja.ukur();
     const simpan = (el, induk) => ({ el, x: induk.offsetLeft + el.offsetLeft + el.offsetWidth / 2, y: induk.offsetTop + el.offsetTop, t: el.offsetHeight });
     hurufJudul = hurufJudul.map(h => simpan(h.el || h, buka));
     hurufLangkah = hurufLangkah.map((g, i) => g.map(h => simpan(h.el || h, langkah[i])));
-    letakBintang = $('bintang').offsetTop + 14;
+    letakBintang = $('bintang').offsetTop + 14; L.lebarCatatan = catatan[0].offsetWidth;
   }
 
   const kursor = { x: 0, y: 0, tx: 0, ty: 0 };
@@ -136,7 +143,7 @@
       el.style.transform = `translate3d(${campur(x + (acak(i) - .5) * 500, x, halus(q))}px,${campur(-900, letakBintang, pantul(q))}px,0) rotate(${(1 - q) * (i % 2 ? 540 : -540)}deg) scale(${campur(2.2, 1, q)})`;
     });
     const n = Math.round(ruas(p, .52, .585) * TULISAN.length);
-    ketikan.textContent = n ? TULISAN.slice(0, n) : KOSONG; ketikan.classList.toggle('diisi', n > 0);
+    tulis(ketikan, n ? TULISAN.slice(0, n) : KOSONG); ketikan.classList.toggle('diisi', n > 0);
     $('posting').classList.toggle('tekan', p > .592 && p < .604);
     $('terkirim').classList.toggle('tampil', p > .606);
 
@@ -148,7 +155,7 @@
       if (lewati(a + LAMA)) meja.ombak(xAkhir, 9, now);
       const mulaiY = hp ? tepi.y - Tp * .3 : garis - Tp * .95 * tepi.s, lompat = hp ? jepit((mulaiY + garis) / 2 - ujung[3] - bata * 1.6, 0, H * .16) : H * (L.datar ? .1 : .24);
       const x = campur(tepi.x, xAkhir + [0, 7, -6, 4][i], halus(q)), y = campur(mulaiY, garis - (i + .5) * bata, q) - Math.sin(Math.PI * q) * lompat + meja.di(xAkhir, now) * q;
-      el.style.transform = `translate3d(${x - el.offsetWidth / 2}px,${y - bata / 2}px,0) rotate(${campur((i % 2 ? 1 : -1) * (hp ? 26 : 380), [-.8, 1, -1.2, .6][i], lewat(q))}deg) scale(${campur(.35, 1, ruas(q, 0, .5))})`;
+      el.style.transform = `translate3d(${x - L.lebarCatatan / 2}px,${y - bata / 2}px,0) rotate(${campur((i % 2 ? 1 : -1) * (hp ? 26 : 380), [-.8, 1, -1.2, .6][i], lewat(q))}deg) scale(${campur(.35, 1, ruas(q, 0, .5))})`;
     });
     $('keterangan').style.opacity = ruas(p, .8, .86);
     papan.forEach(el => { el.style.transform = `translate3d(0,${meja.di(el.offsetLeft + 40, now).toFixed(1)}px,0)`; });
@@ -184,8 +191,8 @@
     pin.forEach(el => el.classList.toggle('aktif', +el.dataset.pin === aktif));
     benda.dataset.aktif = aktif;
     // Kode QR lepas dari kartu, beterbangan, lalu menyusun diri lagi
-    const K = benda.offsetWidth, terbang = p > .28 && p < .54;
-    keping.style.opacity = terbang ? 1 : 0;
+    const K = L.K, terbang = p > .28 && p < .54;
+    keping.style.display = p > .2 && p < .6 ? '' : 'none'; keping.style.opacity = terbang ? 1 : 0;   // 81 keping hanya dimuat menjelang dipakai
     if (terbang) for (const o of potong) {
       const z = halus(bukit(p, .29 + o.tunda * .06, .46 + o.tunda * .06)) * o.tinggi;
       o.i.style.transform = `translate3d(${z * o.putar * .12}px,${-z * o.putar * .1}px,${z * K * .62}px) rotateX(${z * o.putar}deg) rotateZ(${z * o.putar * .6}deg)`;
@@ -193,25 +200,23 @@
     // Tautan berganti seperti papan jadwal, kartunya tetap
     const t = ruas(p, .8, .92);
     tujuan.style.opacity = ruas(p, .74, .79) * (1 - ruas(p, .975, 1));
-    katanya.textContent = [...KE].map((c, i) => { const q = t * 1.6 - i * .055; return q <= 0 ? DARI[i] : q >= .4 || c === ' ' ? c : HURUF[Math.floor(q * 60 + i * 7) % 26]; }).join('');
+    tulis(katanya, [...KE].map((c, i) => { const q = t * 1.6 - i * .055; return q <= 0 ? DARI[i] : q >= .4 || c === ' ' ? c : HURUF[Math.floor(q * 60 + i * 7) % 26]; }).join(''));
   }
 
   /* =============== 3. SATU KARTU, BERPINDAH DARI BAGIAN KE BAGIAN =============== */
-  const pelancong = $('pelancong'), badanP = pelancong.querySelector('.kartu__badan'), dokStruk = $('dokStruk'), bagStruk = $('masalah');
+  const pelancong = $('pelancong'), badanP = pelancong.querySelector('.kartu__badan'), bagDomino = $('masalah');
   const tempat = $('tempat'), bagTempat = $('usaha'), kartuTempat = tempat.querySelector('.kartu'), badanTempat = tempat.querySelector('.kartu__badan');
   const peraga = $('peraga'), kartuPeraga = peraga.querySelector('.kartu'), badanPeraga = peraga.querySelector('.kartu__badan'), posePeraga = { rx: 4, ry: -24, rz: 0 };
-  const TEGAK = { rx: 4, ry: -14, rz: 0 }, DIAM = { rx: 0, ry: 0, rz: -9 };
-  const kartuStruk = kartuPeraga.cloneNode(true);
-  if (gerak) { kartuStruk.querySelector('.kartu__badan').style.transform = putar3(DIAM); dokStruk.append(kartuStruk); }
+  const TEGAK = { rx: 4, ry: -14, rz: 0 };
+  const domino = gerak && window.Domino(bagDomino, kartuPeraga);                           // tanpa animasi: bagian ini tampil sebagai dua daftar biasa
   const kotak = el => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, s: r.width }; };
   // Tiap dok: tempat kartu berlabuh. "keluar" dan "masuk" adalah posisi scroll saat kartu pergi dan tiba.
-  const dok = [
-    { lokal: produk, di: () => ({ ...kotak(kartuHero), ...poseHero }), masuk: () => -1e9, keluar: () => atas(cerita) + cerita.offsetHeight - innerHeight },
-    { lokal: kartuStruk, di: () => L.hp ? { x: W * 1.5, y: innerHeight * .45, s: 170, rx: 0, ry: 0, rz: 40 } : { ...kotak(dokStruk), ...DIAM },
-      masuk: () => L.hp ? atas(bagStruk) - innerHeight * .55 : tengah(dokStruk) - innerHeight * .68, keluar: () => L.hp ? atas(urai) - innerHeight * .75 : tengah(dokStruk) - innerHeight * .2 },
-    { lokal: benda, di: () => ({ ...kotak(ruangUrai), s: benda.offsetWidth, ...poseUrai }), masuk: () => atas(urai) - 2, keluar: () => atas(urai) + urai.offsetHeight - innerHeight },
-    { lokal: tempat.querySelector('.produk'), di: () => ({ ...kotak(kartuTempat), ...TEGAK }), masuk: () => atas(bagTempat) - innerHeight * .1, keluar: () => atas(bagTempat) + Math.max(40, bagTempat.offsetHeight - innerHeight) },
-    { lokal: peraga.querySelector('.produk'), di: () => ({ ...kotak(kartuPeraga), ...posePeraga }), masuk: () => tengah(peraga) - innerHeight * .58, keluar: () => 1e9 }
+  const dok = !gerak ? [] : [
+    { lokal: produk, di: () => ({ ...kotak(kartuHero), ...poseHero }), masuk: () => -1e9, keluar: () => atas(cerita) + tinggi(cerita) - VH },
+    { lokal: domino.wadah, di: () => ({ ...kotak(domino.wadah), ...domino.pose }), masuk: () => atas(bagDomino) - VH * .02, keluar: () => atas(bagDomino) + tinggi(bagDomino) - VH },
+    { lokal: benda, di: () => ({ ...kotak(ruangUrai), s: L.K, ...poseUrai }), masuk: () => atas(urai) - 2, keluar: () => atas(urai) + tinggi(urai) - VH },
+    { lokal: tempat.querySelector('.produk'), di: () => ({ ...kotak(kartuTempat), ...TEGAK }), masuk: () => atas(bagTempat) - VH * .1, keluar: () => atas(bagTempat) + Math.max(40, tinggi(bagTempat) - VH) },
+    { lokal: peraga.querySelector('.produk'), di: () => ({ ...kotak(kartuPeraga), ...posePeraga }), masuk: () => tengah(peraga) - VH * .58, keluar: () => 1e9 }
   ];
   const SALTO = [{ rx: -360, ry: 0, rz: 180 }, { rx: 0, ry: 360, rz: 0 }, { rx: 360, ry: 0, rz: -60 }, { rx: -360, ry: 360, rz: 0 }];
   let dokLalu = 0;
@@ -225,7 +230,7 @@
       const t = ruas(ss, dok[i].keluar(), dok[i + 1].masuk()), a = dok[i].di(), b = dok[i + 1].di(), e = halus(t), u = SALTO[i], lengkung = Math.sin(Math.PI * t);
       // rx dan ry berputar penuh lalu berakhir tepat di pose tujuan; rz hanya mengayun
       const pose = { rx: campur(a.rx, b.rx, e) + u.rx * e, ry: campur(a.ry, b.ry, e) + u.ry * e, rz: campur(a.rz, b.rz, e) + u.rz * lengkung * .5 };
-      const x = campur(a.x, b.x, e) + lengkung * W * (i % 2 ? -.06 : .06), y = campur(a.y, b.y, t * t * (2 - t)) - lengkung * innerHeight * .1, s = campur(a.s, b.s, e) * (1 + lengkung * .16);
+      const x = campur(a.x, b.x, e) + lengkung * W * (i % 2 ? -.06 : .06), y = campur(a.y, b.y, t * t * (2 - t)) - lengkung * VH * .1, s = campur(a.s, b.s, e) * (1 + lengkung * .16);
       pelancong.style.transform = `translate3d(${x - 200}px,${y - 200}px,0) scale(${s / 400})`;
       badanP.style.transform = putar3(pose);
     }
@@ -236,78 +241,33 @@
   /** Yang terjadi saat kartu mendarat di sebuah bagian. */
   function mendarat(i) {
     const hentak = (el, dari) => el.animate([{ transform: dari }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.34,1.8,.5,1)', composite: 'add' });
-    if (i === 1 && !L.hp) { hentak(kartuStruk, 'scale(1.14)'); hentak($('mesin'), 'translateY(14px) rotate(.8deg)'); mulaiStruk(); }
+    if (i === 1) hentak(domino.kartu, 'scale(1.14)');
     if (i === 3) { hentak(kartuTempat, 'scale(1.08)'); cincin(); }
     if (i === 4) hentak(kartuPeraga, 'scale(.92)');
   }
 
   /* =============== 4. SATU PUTARAN UNTUK SEMUA =============== */
-  let ss = 0, jalan = false, lalu = 0;
-  const maju = (el, y) => jepit((y - atas(el)) / Math.max(1, el.offsetHeight - innerHeight), 0, 1);
+  let ss = 0, jalan = false, lalu = 0, pUrai = null;
+  const maju = (el, y) => jepit((y - atas(el)) / Math.max(1, tinggi(el) - VH), 0, 1);
   function putar(now) {
-    const dt = Math.min(.05, (now - lalu) / 1000) || .016, ikut = 1 - Math.exp(-dt * 10); lalu = now;
-    ss += (scrollY - ss) * ikut; if (Math.abs(scrollY - ss) < .4) ss = scrollY;
+    const dt = Math.min(.05, (now - lalu) / 1000) || .016, ikut = 1 - Math.exp(-dt * 10), y = scrollY; lalu = now;
+    ss += (y - ss) * ikut; if (Math.abs(y - ss) < .4) ss = y;
     kursor.x += (kursor.tx - kursor.x) * ikut; kursor.y += (kursor.ty - kursor.y) * ikut;
     if (masuk < 1) masuk = Math.min(1, masuk + dt / (ss > 20 ? .7 : 2.3));               // pengunjung sudah menggulir? percepat
-    let hidup = gambarCerita(maju(cerita, ss), now);
-    gambarUrai(maju(urai, ss)); gambarPelancong(ss);
-    for (const langkahi of [bolaBergerak, lempar, jatuhKaki]) hidup = langkahi(dt, now) || hidup;
-    if (hidup || ss !== scrollY || masuk < 1 || Math.abs(kursor.tx - kursor.x) + Math.abs(kursor.ty - kursor.y) > .002) requestAnimationFrame(putar); else jalan = false;
+    // Adegan yang sudah lewat dan sudah selesai tidak digambar ulang, supaya HP yang lambat tetap lancar
+    let hidup = false;
+    if (ss < atas(cerita) + tinggi(cerita) || pLalu < 1 || mLalu < 1) hidup = gambarCerita(maju(cerita, ss), now);
+    hidup = domino.gambar((ss - atas(bagDomino)) / VH, dt) || hidup;
+    panggung.classList.toggle('jauh', ss > atas(cerita) + tinggi(cerita) + VH * .5 && pLalu === 1 && mLalu === 1);   // lapisan gambarnya dilepas (lihat .jauh di landing.css)
+    const u = maju(urai, ss); if (u !== pUrai) gambarUrai(pUrai = u);
+    gambarPelancong(ss);
+    for (const langkahi of [lempar, jatuhKaki]) hidup = langkahi(dt, now) || hidup;
+    if (hidup || ss !== y || masuk < 1 || Math.abs(kursor.tx - kursor.x) + Math.abs(kursor.ty - kursor.y) > .002) requestAnimationFrame(putar); else jalan = false;
   }
   const bangun = () => { if (!jalan) { jalan = true; lalu = performance.now(); requestAnimationFrame(putar); } };
 
-  /* =============== 5. STRUK: DICETAK, DICORET, DIREMAS, DILEMPAR =============== */
-  const lama = $('kertasLama'), baru = $('kertasPatra'), bola = $('bolaKertas');
-  const cetak = (el, ms, n) => el.animate([{ transform: 'translateY(-102%)' }, { transform: 'none' }], { duration: ms, easing: `steps(${n})`, fill: 'forwards' }).finished;
-  let strukMulai = false, bb = null;
-  async function mulaiStruk() {
-    if (strukMulai) return;
-    strukMulai = true;
-    await cetak(lama, 1300, 20);
-    await tunggu(1500);
-    for (const li of [...lama.querySelectorAll('li')].slice(0, 4)) { li.classList.add('coret'); await tunggu(230); }
-    await tunggu(350);
-    // Tepi kertas (28 titik) ditarik menjadi gumpalan tak beraturan
-    const w = lama.offsetWidth, h = lama.offsetHeight, keliling = 2 * (w + h);
-    const titik = Array.from({ length: 28 }, (_, i) => {
-      const d = keliling * i / 28, [x, y] = d < w ? [d, 0] : d < w + h ? [w, d - w] : d < 2 * w + h ? [2 * w + h - d, h] : [0, keliling - d];
-      const s = Math.atan2(y - h / 2, x - w / 2), r = w * (.3 + acak(i) * .1);
-      return { x, y, bx: w / 2 + Math.cos(s) * r, by: h / 2 + Math.sin(s) * r, telat: acak(i) * .25 };
-    });
-    const kusut = lama.querySelector('.kertas__kusut'), t0 = performance.now();
-    lama.classList.add('remas'); lama.style.transform = 'none'; lama.getAnimations().forEach(a => a.cancel());
-    await new Promise(selesai => (function remas() {
-      const now = performance.now(), t = jepit((now - t0) / 560, 0, 1), e = halus(t);
-      lama.style.clipPath = `polygon(${titik.map(o => { const q = jepit(e * 1.25 - o.telat, 0, 1); return `${campur(o.x, o.bx, q).toFixed(1)}px ${campur(o.y, o.by, q).toFixed(1)}px`; }).join(',')})`;
-      kusut.style.opacity = e; lama.style.filter = `brightness(${1 - e * .07})`;
-      lama.style.transform = `translate(${(1 - t) * Math.sin(now / 16) * 3}px,0) rotate(${e * 26}deg) scale(${1 - e * .62})`;
-      if (t < 1) requestAnimationFrame(remas); else selesai();
-    })());
-    // Tukar dengan bola kertas, lalu lempar ke lantai
-    const ind = bagStruk.getBoundingClientRect(), r = lama.getBoundingClientRect();
-    bola.hidden = false; lama.style.visibility = 'hidden';
-    bb = { x: r.left + r.width / 2 - ind.left, y: r.top + r.height / 2 - ind.top, vx: L.hp ? 260 : -420, vy: -620, r: 26, R: bola.offsetWidth / 2 };
-    bangun();
-    await tunggu(260);
-    await cetak(baru, 800, 12);
-  }
-  function bolaBergerak(dt) {
-    if (!bb) return false;
-    const lebar = bagStruk.clientWidth, lantai = bagStruk.clientHeight - 14 - bb.R;
-    bb.vy += 2300 * dt; bb.x += bb.vx * dt; bb.y += bb.vy * dt;
-    if (bb.y >= lantai) { bb.y = lantai; bb.vy = Math.abs(bb.vy) < 120 ? 0 : bb.vy * -.52; bb.vx *= bb.vy ? .8 : Math.exp(-dt * 1.6); }
-    if (bb.x < bb.R + 8 || bb.x > lebar - bb.R - 8) { bb.x = jepit(bb.x, bb.R + 8, lebar - bb.R - 8); bb.vx *= -.6; }
-    bb.r += bb.vx * dt / bb.R * 180 / Math.PI;
-    bola.style.transform = `translate3d(${bb.x - bb.R}px,${bb.y - bb.R}px,0) rotate(${bb.r}deg)`;
-    return bb.y < lantai || bb.vy !== 0 || Math.abs(bb.vx) > 4;
-  }
-  function tendang(e) {
-    if (!bb) return;
-    const arah = e.clientX ? Math.sign(kotak(bola).x - e.clientX) || 1 : 1;
-    bb.vy = -820 - Math.random() * 320; bb.vx = arah * (260 + Math.random() * 360); bangun();
-  }
-  bola.addEventListener('click', tendang);
-  bola.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') tendang(e); });
+  /* =============== 5. DOMINO (domino.js): klik tombol, kartu, atau HP untuk merobohkannya lagi =============== */
+  if (gerak) for (const el of domino.tombol) el.addEventListener('click', () => { if (domino.putarUlang()) bangun(); });
 
   /* =============== 6. JENIS USAHA: KARTU DILEMPAR KE TEMPAT BERIKUTNYA =============== */
   const tab = [...$('tab').children], fotoLama = $('fotoLama'), fotoBaru = $('fotoBaru'), cc = $('cincin');
@@ -393,11 +353,14 @@
     cerita.append($('langkah')); diam(); addEventListener('resize', diam);
     return;
   }
-  ss = scrollY; if (ss > innerHeight * .3) { masuk = mLalu = 1; pLalu = maju(cerita, ss); }
+  domino.ukur(VH);
+  ss = scrollY; if (ss > VH * .3) { masuk = mLalu = 1; pLalu = maju(cerita, ss); }
   pk.style.transform = 'translate3d(0,-200vh,0)';
   addEventListener('scroll', bangun, { passive: true });
-  addEventListener('resize', () => { ukur(); mejaK.ukur(); bangun(); });
-  document.fonts?.ready.then(() => { ukur(); bangun(); });
+  const ukurSemua = () => { ukur(); domino.ukur(VH); mejaK.ukur(); pUrai = null; bangun(); };
+  addEventListener('resize', () => { if (panggung.clientWidth !== W || tinggiLayar() !== VH) ukurSemua(); });      // hanya bilah alamat yang bergerak: tidak perlu mengukur ulang
+  new ResizeObserver(() => { letak.clear(); bangun(); }).observe(document.body);          // isi dari server bisa mengubah tinggi halaman
+  document.fonts?.ready.then(ukurSemua);
   new ResizeObserver(() => { ukur(); bangun(); }).observe($('heroSub'));                 // teks dari panel admin bisa lebih panjang
   // Judul diganti dari panel admin → pecah ulang menjadi huruf
   new MutationObserver(() => { if (!judul.querySelector('.hrf')) { siapkanHuruf(); ukur(); bangun(); } }).observe(judul, { childList: true });
@@ -412,9 +375,9 @@
   panggung.addEventListener('click', e => { if (!e.target.closest('a')) { meja.ombak(e.clientX, 26, performance.now()); bangun(); } });
   const lihat = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
-    if (e.target === $('mesin')) { if (!L.hp) return; mulaiStruk(); } else { jk = { y: -innerHeight * .8, v: 0, r: -200, w: 260 }; bangun(); }
+    jk = { y: -innerHeight * .8, v: 0, r: -200, w: 260 }; bangun();
     lihat.unobserve(e.target);
   }), { rootMargin: '0px 0px -35% 0px' });
-  lihat.observe($('mesin')); lihat.observe(pk.parentElement);
+  lihat.observe(pk.parentElement);
   bangun();
 })();
