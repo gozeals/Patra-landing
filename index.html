@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://script.google.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/landing.css">
 <script>if (matchMedia('(prefers-reduced-motion: no-preference)').matches) document.documentElement.classList.add('gerak');</script>
 </head>
@@ -120,21 +120,24 @@
   <div class="urai__panggung">
     <div class="urai__teks">
       <h2 id="keunggulan-title">Apa saja yang ada di kartunya</h2>
+      <p class="urai__pengantar">Empat bagian dalam satu kartu, masing-masing punya tugas.</p>
       <ol class="urai__daftar" id="uraiDaftar">
-        <li><h3>Titik tap NFC</h3><p>Ponsel ditempel di sini, halaman ulasan langsung terbuka di browser. Pelanggan tidak perlu memasang aplikasi.</p></li>
-        <li><h3>Kode QR</h3><p>Cadangan untuk ponsel tanpa NFC. Cukup dipindai dengan kamera.</p></li>
-        <li><h3>Chip tanpa baterai</h3><p>Dayanya datang dari ponsel saat ditempelkan. Tidak perlu diisi ulang, tidak perlu dirawat.</p></li>
-        <li><h3>Tautan ke bisnis Anda</h3><p>Selalu menuju bisnis yang tepat. Alamat ulasan berubah? Tim kami perbarui, kartunya tetap sama.</p></li>
+        <li class="aktif"><span class="nomor" aria-hidden="true">1</span><h3><button type="button">Titik tap NFC</button></h3><div class="ket"><p>Ponsel ditempel di sini, halaman ulasan Google Anda langsung terbuka. Tanpa aplikasi.</p></div></li>
+        <li><span class="nomor" aria-hidden="true">2</span><h3><button type="button">Kode QR</button></h3><div class="ket"><p>Ponselnya tidak punya NFC? Cukup arahkan kamera ke sini. Halaman yang terbuka tetap sama.</p></div></li>
+        <li><span class="nomor" aria-hidden="true">3</span><h3><button type="button">Chip tanpa baterai</button></h3><div class="ket"><p>Chip ini mengambil daya dari ponsel saat ditempelkan. Tidak perlu diisi ulang, tidak perlu dirawat.</p></div></li>
+        <li><span class="nomor" aria-hidden="true">4</span><h3><button type="button">Tautan yang bisa diperbarui</button></h3><div class="ket"><p>Pindah cabang atau alamat ulasan berubah? Tim kami perbarui tautannya. Kartunya tidak perlu diganti.</p></div></li>
       </ol>
     </div>
     <div class="urai__ruang" aria-hidden="true">
       <div class="urai__benda" id="uraiBenda">
-        <div class="lapis lapis--dasar"><span class="pin" data-pin="3">4</span></div>
-        <div class="lapis lapis--chip"><svg class="chip" viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke-width="5"><rect x="34" y="34" width="332" height="332" rx="40"/><rect x="47" y="47" width="306" height="306" rx="35"/><rect x="60" y="60" width="280" height="280" rx="30"/><rect x="73" y="73" width="254" height="254" rx="25"/><rect x="86" y="86" width="228" height="228" rx="20"/><path d="M86 262h26M172 262h50"/></g><rect class="chip__inti" x="112" y="232" width="60" height="60" rx="10"/><path class="chip__garis" d="M127 247h30M127 262h30M127 277h30"/><rect class="chip__arus" x="60" y="60" width="280" height="280" rx="30" pathLength="100"/></svg><span class="pin" data-pin="2">3</span></div>
-        <div class="lapis lapis--muka"><img src="assets/img/kartu-patra-foto.webp" width="1000" height="1000" alt="" loading="lazy"><div class="keping" id="keping"></div><span class="pin" data-pin="0">1</span><span class="pin" data-pin="1">2</span></div>
+        <div class="lapis lapis--dasar"><span class="lapis__bayang"></span><span class="pin" data-pin="3">4</span></div>
+        <i class="bantu" style="--x:4%;--y:4%"></i><i class="bantu" style="--x:96%;--y:4%"></i><i class="bantu" style="--x:96%;--y:96%"></i>
+        <div class="lapis lapis--chip"><span class="lapis__bayang"></span><svg class="chip" viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke-width="5"><rect x="34" y="34" width="332" height="332" rx="40"/><rect x="47" y="47" width="306" height="306" rx="35"/><rect x="60" y="60" width="280" height="280" rx="30"/><rect x="73" y="73" width="254" height="254" rx="25"/><rect x="86" y="86" width="228" height="228" rx="20"/><path d="M86 262h26M172 262h50"/></g><rect class="chip__inti" x="112" y="232" width="60" height="60" rx="10"/><path class="chip__garis" d="M127 247h30M127 262h30M127 277h30"/><rect class="chip__arus" x="60" y="60" width="280" height="280" rx="30" pathLength="100"/></svg><span class="denyut denyut--chip"><i></i><i></i></span><span class="pin" data-pin="2">3</span></div>
+        <i class="tetes" style="--x:4%;--y:4%"></i><i class="tetes" style="--x:96%;--y:4%"></i><i class="tetes" style="--x:96%;--y:96%"></i><i class="tetes" style="--x:4%;--y:4%;--t:.55s"></i><i class="tetes" style="--x:96%;--y:4%;--t:.55s"></i><i class="tetes" style="--x:96%;--y:96%;--t:.55s"></i>
+        <div class="lapis lapis--muka"><span class="lapis__tepi"></span><img src="assets/img/kartu-patra-foto.webp" width="1000" height="1000" alt="" loading="lazy"><div class="keping" id="keping"></div><span class="denyut denyut--nfc"><i></i><i></i><i></i></span><svg class="bidik" viewBox="0 0 100 100"><path d="M3 26V11a8 8 0 0 1 8-8h15M74 3h15a8 8 0 0 1 8 8v15M97 74v15a8 8 0 0 1-8 8H74M26 97H11a8 8 0 0 1-8-8V74"/></svg><span class="pin" data-pin="0">1</span><span class="pin" data-pin="1">2</span></div>
       </div>
-      <p class="tujuan" id="tujuan"><span>Tautan kartu menuju</span><b>cabang lama</b></p>
     </div>
+    <i class="utusan" id="utusan" aria-hidden="true"></i>
   </div>
 </section>
 

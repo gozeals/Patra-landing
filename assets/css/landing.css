@@ -6,7 +6,7 @@
   --krem: #f6f3ec; --krem-2: #efebe1; --putih: #fff;
   --garis: #e2dfd6; --teks: #1a2420; --teks-2: #4e534d; --terang: #f2fbf5; --terang-2: #bfd8c8;
   --gradien: radial-gradient(120% 140% at 100% 0%, #3a4a22 0%, rgba(58, 74, 34, 0) 46%), linear-gradient(145deg, #0f271a 0%, #17402b 52%, #1e4328 100%);
-  --judul: "Plus Jakarta Sans", system-ui, sans-serif; --isi: "Inter", system-ui, sans-serif; --struk: "JetBrains Mono", ui-monospace, monospace;
+  --judul: "Plus Jakarta Sans", system-ui, sans-serif; --isi: "Inter", system-ui, sans-serif;
   --tepi: clamp(20px, 5vw, 80px); --jarak: clamp(80px, 12vw, 160px);
   --keluar: cubic-bezier(.22, 1, .36, 1);
 }
@@ -270,24 +270,66 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* ---------- Kartu terurai ---------- */
 .urai { scroll-margin-top: -100px; position: relative; height: 480svh; background: var(--gradien); color: var(--terang); }
-.urai__panggung { position: sticky; top: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 4vw; align-items: center; height: 100svh; min-height: 600px; padding: 88px var(--tepi) 40px; overflow: hidden; }
-.urai h2 { color: var(--terang); font-size: clamp(32px, 4vw, 56px); }
-.urai__daftar { display: grid; gap: 4px; margin-top: clamp(24px, 4vh, 40px); }
-.urai__daftar li { max-width: 30em; padding: 12px 0 12px 24px; border-left: 2px solid rgb(180 242 196 / .18); transition: border-color .35s; }
-.urai__daftar h3 { color: var(--terang-2); opacity: .65; transition: color .35s, opacity .35s; }
-.urai__daftar p { display: grid; grid-template-rows: 1fr; margin-top: 6px; color: var(--terang-2); font-size: 16px; line-height: 1.5; }
-.urai__daftar .aktif { border-color: var(--mint); }
-.urai__daftar .aktif h3 { color: var(--mint); opacity: 1; }
-.gerak .urai__daftar li:not(.aktif) p { display: none; }
-.urai__ruang { --K: min(30vw, 50svh); position: relative; display: grid; place-items: center; height: 100%; perspective: 2200px; }
-.urai__benda { --rx: 57deg; --rz: -40deg; --buka: 1; position: relative; width: var(--K); height: var(--K); transform-style: preserve-3d; transform: translateY(calc(var(--buka) * var(--K) * .1)) rotateX(var(--rx)) rotateZ(var(--rz)); }
+.urai__panggung { position: sticky; top: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 4vw; align-items: center; height: 100svh; min-height: 600px; padding: 88px var(--tepi) 32px; overflow: hidden; }
+.urai__teks { position: relative; z-index: 1; }
+.urai h2 { color: var(--terang); font-size: clamp(34px, 4.2vw, 64px); }
+.urai__pengantar { margin-top: clamp(12px, 2svh, 20px); color: var(--terang-2); font-size: clamp(16px, 1.3vw, 20px); }
+/* Nomor di daftar sama dengan nomor di kartu. Garis di antaranya terisi mengikuti guliran. */
+.urai__daftar { --nomor: 40px; margin-top: clamp(20px, 4svh, 44px); }
+.urai__daftar li { position: relative; display: grid; grid-template-columns: var(--nomor) minmax(0, 1fr); column-gap: 20px; max-width: 580px; padding-bottom: clamp(8px, 2.6svh, 28px); }
+.urai__daftar li:last-child { padding-bottom: 0; }
+.nomor { position: relative; z-index: 1; display: grid; place-items: center; width: var(--nomor); height: var(--nomor); border-radius: 50%; background: var(--tinta-hijau); box-shadow: 0 0 0 2px rgb(180 242 196 / .35); color: var(--terang-2); font: 600 16px/1 var(--isi); transition: background-color .3s, color .3s, box-shadow .3s; }
+.urai__daftar li:not(:last-child)::before, .rel { content: ""; position: absolute; left: calc(var(--nomor) / 2 - 1px); top: var(--nomor); bottom: 0; width: 2px; background: rgb(180 242 196 / .2); }
+.urai__daftar .rel { background: var(--mint); transform: scaleY(0); transform-origin: 50% 0; }
+.urai__daftar .lewat .nomor { box-shadow: 0 0 0 2px var(--mint); color: var(--mint); }
+.urai__daftar .aktif .nomor { background: var(--mint); box-shadow: 0 0 0 2px var(--mint), 0 0 0 7px rgb(180 242 196 / .16); color: var(--tinta-hijau); }
+.urai__daftar h3 { font-size: clamp(22px, 2vw, 32px); line-height: 1.2; letter-spacing: -.02em; }
+.urai__daftar button { display: block; width: 100%; min-height: var(--nomor); padding: 0; border: 0; background: none; color: rgb(242 251 245 / .62); font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; transition: color .3s; }
+.urai__daftar .aktif button { color: #fff; }
+.urai__daftar button:focus-visible { outline-color: var(--mint); }
+@media (hover: hover) { .urai__daftar button:hover { color: var(--mint); } }
+.ket { grid-column: 2; }
+.ket p { padding-top: 6px; color: var(--terang-2); font-size: clamp(16px, 1.3vw, 20px); line-height: 1.5; text-wrap: pretty; }
+/* Kata-katanya menyala satu per satu saat gilirannya tiba. Tinggi semua keterangan sama (--t, diukur adegan.js), jadi daftar tidak goyang. */
+.gerak .ket { height: var(--t, auto); overflow: hidden; }
+.gerak .ket span { opacity: .58; transition: opacity .2s; }
+.gerak .aktif .ket span { opacity: 1; transition: opacity .3s calc(60ms + var(--i) * 22ms); }
+/* Layar pendek dan HP: hanya yang aktif terbuka. Satu menutup sambil yang lain membuka. */
+@media (max-width: 899px), (max-height: 799px) {
+  .gerak .ket { height: 0; opacity: 0; transition: height .4s var(--keluar), opacity .15s; }
+  .gerak .aktif .ket { height: var(--t, auto); opacity: 1; transition: height .4s var(--keluar), opacity .35s .1s; }
+  .gerak .ket span, .gerak .aktif .ket span { opacity: 1; transition: none; }
+}
+/* Titik yang terbang dari nomor di daftar ke nomor yang sama di kartu */
+.utusan { position: absolute; z-index: 2; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: var(--mint); opacity: 0; pointer-events: none; }
+.urai__ruang { --K: min(30vw, 45svh); position: relative; display: grid; place-items: center; height: 100%; perspective: 2200px; }
+.urai__benda { --rx: 57deg; --rz: -40deg; --buka: 1; --zd: -.46; --zm: .46; position: relative; width: var(--K); height: var(--K); transform-style: preserve-3d; transform: translateY(calc(var(--buka) * .06 * var(--K))) rotateX(var(--rx)) rotateZ(var(--rz)); }
 .lapis { position: absolute; inset: 0; border-radius: 3.5%; transform-style: preserve-3d; }
-.lapis--dasar { background: linear-gradient(135deg, #1a5a36, #0c3a20); box-shadow: 0 0 0 1.5px rgb(180 242 196 / .5), 0 40px 80px rgb(0 0 0 / .4); transform: translateZ(calc(var(--buka) * var(--K) * -.5)); }
+.lapis--dasar { background: linear-gradient(135deg, #1a5a36, #0c3a20); box-shadow: 0 0 0 1.5px rgb(180 242 196 / .5), 0 40px 80px rgb(0 0 0 / .4); transform: translateZ(calc(var(--zd) * var(--K))); }
 .lapis--chip { background: rgb(180 242 196 / .1); box-shadow: inset 0 0 0 1.5px rgb(180 242 196 / .35); color: rgb(180 242 196 / .5); transition: color .35s; }
 [data-aktif="2"] .lapis--chip { color: var(--mint); }
-.lapis--muka { transform: translateZ(calc(var(--buka) * var(--K) * .5 + 2px)); }
+.lapis--muka { transform: translateZ(calc(var(--zm) * var(--K) + 2px)); }
+/* tebal kartu, bayangan ke lapis di bawahnya, dan garis bantu yang menghubungkan sudut-sudutnya */
+.lapis__tepi { position: absolute; inset: 0; border-radius: 3.5%; background: #06301a; transform: translateZ(calc(var(--K) * -.014)); }
+.lapis__bayang { position: absolute; inset: -12.5%; opacity: calc(var(--buka) * .34); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='4'/%3E%3C/filter%3E%3Crect x='12' y='12' width='96' height='96' rx='5' fill='%23031a0d' filter='url(%23b)'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+.lapis--dasar .lapis__bayang { transform: translateZ(1px); }
+.bantu { position: absolute; left: var(--x); top: var(--y); width: 2px; height: var(--K); margin-left: -1px; background: repeating-linear-gradient(180deg, rgb(180 242 196 / .6) 0 2.5%, transparent 2.5% 5%); opacity: var(--buka); transform-origin: 50% 0; transform: translateZ(calc(var(--zd) * var(--K))) rotateZ(40deg) rotateX(90deg) scaleY(calc(var(--zm) - var(--zd))); }
+/* denyut di titik tap dan di chip; daya menetes dari kartu ke gulungan antena */
+.denyut { position: absolute; left: 86.5%; top: 11.5%; width: 0; height: 0; opacity: 0; transition: opacity .3s; }
+.denyut--chip { left: 35.5%; top: 65.5%; }
+.denyut i { position: absolute; width: calc(var(--K) * .5); height: calc(var(--K) * .5); margin: calc(var(--K) * -.25); border: 3px solid var(--mint); border-radius: 50%; opacity: 0; }
+[data-aktif="0"] .denyut--nfc, [data-aktif="2"] .denyut--chip { opacity: 1; }
+.gerak [data-aktif="0"] .denyut--nfc i, .gerak [data-aktif="2"] .denyut--chip i { animation: denyut 2.1s cubic-bezier(.2, .6, .4, 1) infinite; }
+.gerak .denyut i:nth-child(2) { animation-delay: .7s !important; } .gerak .denyut i:nth-child(3) { animation-delay: 1.4s !important; }
+@keyframes denyut { from { transform: scale(.1); opacity: .9; } to { transform: scale(1); opacity: 0; } }
+.tetes { position: absolute; left: var(--x); top: var(--y); width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: #fff; opacity: 0; }
+.gerak [data-aktif="2"] .tetes { animation: tetes 1.1s var(--t, 0s) cubic-bezier(.45, 0, .8, .7) infinite; }
+@keyframes tetes { from { transform: translateZ(var(--dari, 0)) var(--hadap, scale(1)) scale(.5); opacity: 0; } 25%, 85% { opacity: 1; } to { transform: translateZ(0) var(--hadap, scale(1)) scale(1); opacity: 0; } }
+/* bingkai kamera mengunci kode QR */
+.bidik { position: absolute; left: 67.5%; top: 68.1%; width: 29.2%; height: 29.2%; fill: none; stroke: #fff; stroke-width: 5; stroke-linecap: round; opacity: 0; transform: translateZ(3px) scale(1.5); transition: opacity .25s, transform .5s cubic-bezier(.34, 1.6, .5, 1); }
+[data-aktif="1"] .bidik { opacity: 1; transform: translateZ(3px); }
 .lapis--muka img { width: 100%; height: 100%; border-radius: 3.5%; }
-.chip { width: 100%; height: 100%; }
+.chip { position: relative; width: 100%; height: 100%; }
 .chip g { stroke: currentColor; }
 .keping { position: absolute; left: 71.3%; top: 71.9%; width: 21.6%; height: 21.6%; border-radius: 9%; background: #dfe5e0; transform-style: preserve-3d; opacity: 0; }
 .keping i { position: absolute; background-image: url("../img/kartu-patra-foto.webp"); will-change: transform; }
@@ -295,23 +337,24 @@ button, input, select, textarea { font: inherit; color: inherit; }
 [data-aktif="2"] .chip__arus { opacity: 1; }
 .gerak [data-aktif="2"] .chip__arus { animation: arus .7s linear infinite; }
 @keyframes arus { to { stroke-dashoffset: -20; } }
-.tujuan { position: absolute; left: 50%; bottom: 3%; display: flex; gap: 10px; align-items: baseline; padding: 12px 20px; border-radius: 999px; background: var(--tinta-hijau); color: var(--terang-2); font-size: 15px; white-space: nowrap; opacity: 0; translate: -50% 0; }
-.tujuan b { min-width: 7.2em; color: var(--mint); font: 500 16px/1 var(--struk); }
 .chip__inti { fill: var(--emas); } .chip__garis { fill: none; stroke: #6d5214; stroke-width: 3; }
-.pin { position: absolute; display: grid; place-items: center; width: 40px; height: 40px; margin: -20px; border-radius: 50%; background: var(--tinta-hijau); box-shadow: 0 0 0 2px var(--mint); color: var(--mint); font: 600 16px/1 var(--isi); opacity: var(--buka); transform: translateZ(30px) rotateZ(calc(var(--rz) * -1)) rotateX(calc(var(--rx) * -1)); transition: background-color .3s, color .3s; }
+.pin { position: absolute; display: grid; place-items: center; width: 40px; height: 40px; margin: -20px; border-radius: 50%; background: var(--tinta-hijau); box-shadow: 0 0 0 2px var(--mint); color: var(--mint); font: 600 16px/1 var(--isi); opacity: var(--buka); transform: translateZ(max(var(--K) * .06, 18px)) rotateZ(calc(var(--rz) * -1)) rotateX(calc(var(--rx) * -1)); transition: background-color .3s, color .3s; }
 .pin.aktif { background: var(--mint); color: var(--tinta-hijau); }
-[data-pin="0"] { left: 87%; top: 15%; } [data-pin="1"] { left: 82%; top: 72%; } [data-pin="2"] { left: 22%; top: 84%; } [data-pin="3"] { left: 14%; top: 88%; }
+[data-pin="0"] { left: 87%; top: 15%; } [data-pin="1"] { left: 82%; top: 72%; } [data-pin="2"] { left: 15%; top: 60%; } [data-pin="3"] { left: 14%; top: 88%; }
 
 @media (max-width: 899px) {
   .urai__panggung { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 0; min-height: min(600px, 100svh); padding: 78px var(--tepi) 92px; }
   /* besar kartu mengikuti ruang di atas judul (cqh), jadi lapisannya tidak pernah menimpa tulisan */
-  .urai__ruang { grid-row: 1; container-type: size; } .urai__benda { --K: min(48vw, 54cqh); }
-  .tujuan { gap: 8px; padding: 9px 16px; font-size: 13px; } .tujuan b { font-size: 14px; }
+  .urai__ruang { grid-row: 1; container-type: size; } .urai__benda { --K: min(48vw, 50cqh); }
   .pin { width: 28px; height: 28px; margin: -14px; font-size: 13px; }
-  .urai h2 { font-size: 30px; }
-  .urai__daftar { margin-top: 16px; }
-  .urai__daftar li { padding: 6px 0 6px 16px; }
-  .urai__daftar h3 { font-size: 18px; }
+  /* di layar kecil detail ini hampir tidak terlihat, tetapi memberatkan HP */
+  .urai .lapis__bayang, .lapis__tepi, .tetes, .denyut i:nth-child(3) { display: none; }
+  .urai__teks { z-index: auto; }
+  .urai h2 { font-size: 30px; } .urai__pengantar { display: none; }
+  .urai__daftar { --nomor: 28px; margin-top: 16px; } .nomor { font-size: 13px; }
+  .urai__daftar li { column-gap: 14px; padding-bottom: 8px; }
+  .urai__daftar h3 { font-size: 18px; } .ket p { font-size: 15.5px; line-height: 1.45; }
+  .urai__daftar button { position: relative; } .urai__daftar button::after { content: ""; position: absolute; inset: -5px 0 -5px -42px; }
 }
 
 /* ---------- Tempat ---------- */
@@ -478,8 +521,9 @@ html:not(.gerak) .langkah h2 { font-size: 48px; }
 
 /* ---------- HP pendek: tulisan dirapatkan supaya gambar tetap punya ruang ---------- */
 @media (max-width: 899px) and (max-height: 620px) and (orientation: portrait) {
-  .urai h2 { font-size: 23px; } .urai__daftar { gap: 2px; margin-top: 10px; }
-  .urai__daftar li { padding: 3px 0 3px 14px; } .urai__daftar h3 { font-size: 15.5px; } .urai__daftar p { margin-top: 2px; font-size: 13.5px; line-height: 1.4; }
+  .pin { width: 20px; height: 20px; margin: -10px; font-size: 11px; box-shadow: 0 0 0 1.5px var(--mint); }
+  .urai h2 { font-size: 23px; } .urai__daftar { --nomor: 24px; margin-top: 10px; } .nomor { font-size: 12px; }
+  .urai__daftar li { padding-bottom: 5px; } .urai__daftar h3 { font-size: 15.5px; } .ket p { font-size: 13.5px; line-height: 1.4; }
   .tempat-layar { min-height: 440px; padding-top: 80px; } .tempat__kepala h2 { font-size: clamp(22px, 6.7vw, 30px); }
   .tempat > * { --S: min(54vw, (100cqh - 128px) / 1.17); } .produk--tempat { top: calc(100% - 116px); }
   .tempat__teks { bottom: 12px; padding: 9px 14px; font-size: 13px; } .tempat__teks b { font-size: 16px; }
@@ -490,9 +534,8 @@ html:not(.gerak) .langkah h2 { font-size: 48px; }
   .bar-pesan { display: none; }
   .urai__panggung { grid-template: minmax(0, 1fr) / minmax(0, 1.1fr) minmax(0, 1fr); gap: 3vw; min-height: 300px; padding: 76px var(--tepi) 12px; }
   .urai__ruang { grid-row: auto; container-type: size; } .urai__benda { --K: min(26vw, 50cqh); }
-  .urai h2 { font-size: 22px; } .urai__daftar { gap: 2px; margin-top: 8px; } .urai__daftar li { padding: 3px 0 3px 14px; }
-  .urai__daftar h3 { font-size: 15px; } .urai__daftar p { margin-top: 2px; font-size: 13px; line-height: 1.4; }
-  .tujuan { padding: 8px 14px; font-size: 12px; } .tujuan b { font-size: 13px; }
+  .urai h2 { font-size: 22px; } .urai__pengantar { display: none; } .urai__daftar { --nomor: 24px; margin-top: 8px; } .nomor { font-size: 12px; } .urai__daftar li { column-gap: 12px; padding-bottom: 5px; }
+  .urai__daftar h3 { font-size: 15px; } .ket p { font-size: 13px; line-height: 1.4; }
   .tempat-layar { min-height: 420px; padding-bottom: 20px; }
   .siap .domino__layar { min-height: 300px; }
   .siap .domino__teks { top: 78px; width: 38vw; gap: 6px; } .siap .domino__teks h2 { font-size: 24px; } .siap .domino__teks p { font-size: 13px; line-height: 1.4; }
